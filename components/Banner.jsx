@@ -1,42 +1,31 @@
 "use client";
 import React from "react";
-import { TypeAnimation } from "react-type-animation";
-import { lilta } from "./Fonts";
+import { portfolioData } from "@/data/portfolioData";
+import HeroVisual from "./HeroVisual";
+import { SparklesIcon } from "./AppIcons";
+
 const Banner = () => {
   return (
-    <div className="rounded-b-lg flex md:flex-nowrap flex-wrap-reverse h-full justify-around items-center md:p-5 p-1 px-2 md:h-[85.8vh]">
-      <div className="md:mt-0 mt-5 text-center md:text-left">
-        <h1 className={`md:text-[2rem] text-3xl text-center`}>
-          Hi <span className="text-blue-600">I&#39;m</span>
-        </h1>
-        <h1
-          className={`md:text-[5rem] tracking-wider mt-5 text-3xl text-center ${lilta}`}
-        >
-          Ameer Muaviya
-        </h1>
-        <div>
-          <div className=" flex justify-center items-center mt-4">
-            <TypeAnimation
-              className={`gradient-text ${lilta} md:text-3xl text-2xl`}
-              sequence={[
-                "Full Stack Web Developer.",
-                100,
-                "Expret UI/UX designer.",
-                100,
-                "React.js Developer.",
-                100,
-                "Node.js Developer.",
-                100,
-              ]}
-              wrapper="span"
-              speed={30}
-              style={{ fontSize: "2em", display: "inline-block" }}
-              repeat={Infinity}
-            />
-          </div>
+    <section className="section-shell hero-panel" id="home">
+      <div className="hero-copy">
+        <p className="eyebrow title-with-icon">
+          <SparklesIcon />
+          Full Stack Software Engineer
+        </p>
+        <h1 className="hero-title">{portfolioData.profile.name}</h1>
+        <h2 className="hero-subtitle">{portfolioData.profile.currentRole}</h2>
+        <p className="hero-summary">{portfolioData.profile.summary}</p>
+        <div className="hero-actions">
+          <a className="btn-primary" href="#projects">
+            View Work
+          </a>
+          <a className="btn-secondary" href={portfolioData.profile.cvPath} download>
+            Download CV
+          </a>
         </div>
       </div>
-    </div>
+      <HeroVisual />
+    </section>
   );
 };
 

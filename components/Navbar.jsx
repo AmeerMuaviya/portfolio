@@ -1,35 +1,79 @@
 "use client";
-import { sacramanto } from "./Fonts";
+import { useEffect, useState } from "react";
 import Download from "./svg/Download";
-import Script from "next/script";
+import { portfolioData } from "@/data/portfolioData";
+import { BracesIcon } from "./AppIcons";
+
+const links = [
+  { href: "#intro", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#services", label: "Services" },
+  { href: "#education", label: "Education" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Navbar() {
+  const [theme, setTheme] = useState("dark");
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", initialTheme);
+    setTheme(initialTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    window.localStorage.setItem("theme", nextTheme);
+  };
+
   return (
-    <nav className="min-h-20 sticky top-0 bg-white py-4 rounded-t-xl p-1 flex-wrap md:flex-nowrap flex justify-around items-center">
-      <h1 className={`text-5xl ${sacramanto} text-center`}>Ameer Muaviya</h1>
-      <div className="links w-[55%] h-full flex-wrap md:flex-nowrap flex items-center justify-evenly font-bold text-lg ">
-        <a href="/#intro" className={`underline-on-hover`}>
-          Introduction
-        </a>
-        <a href="/#skills" className={`underline-on-hover`}>
-          Skills
-        </a>
-        <a href="/#contact" className={`underline-on-hover`}>
-          Contact
-        </a>
-        <a href="/#projects" className={`underline-on-hover`}>
-          Projects
-        </a>
-        <a
-          href="/CV.pdf"
-          download={true}
-          className="bg-blue-500 flex text-white p-2 rounded-lg font-bold"
-        >
-          Download CV &nbsp;
-          <Download />
-        </a>
+    <nav className="top-nav">
+      <div className="section-shell nav-inner">
+        <h1 className="brand-mark">
+          <span className="brand-icon"><BracesIcon /></span>
+          {portfolioData.profile.name}
+        </h1>
+        <div className="nav-links">
+          {links.map((item) => (
+            <a key={item.href} href={item.href} className="nav-link">
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div className="nav-actions">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" width="18" height="18" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
+              </svg>
+            )}
+          </button>
+          <a
+            href={portfolioData.profile.cvPath}
+            download
+            className="btn-primary nav-cta"
+          >
+            Download CV
+            <Download />
+          </a>
+        </div>
       </div>
-      <Script src="/Script.js" strategy="afterInteractive" />
     </nav>
   );
 }

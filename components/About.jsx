@@ -1,44 +1,84 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import Download from "./svg/Download";
+import { portfolioData } from "@/data/portfolioData";
+import { CodeIcon, UserIcon } from "./AppIcons";
+
+const stats = [
+  { value: "2+", label: "Years Experience" },
+  { value: "3+", label: "Production Systems" },
+  { value: "5+", label: "Tech Integrations" },
+  { value: "5", label: "Enterprise Modules" },
+];
 
 const About = () => {
   return (
-    <div id="intro" className="mt-16 min-h-screen flex justify-center flex-wrap items-center gap-16">
-      <div className="md:h-[35rem] bg-cover bg-me md:w-[25rem] md:rounded-lg rounded-full h-[15rem] w-[15rem] bg-center"></div>
-      <div>
-        <h1 className={`mb-20 text-6xl font-extrabold`}>About me</h1>
-        <ul className="intro-list flex flex-col gap-6 px-3">
-          <li>
-            <span>Name</span>
-            <span>Ameer Muaviya</span>
-          </li>
-          <li>
-            <span>Date Of Birth</span>
-            <span>December 8, 2005</span>
-          </li>
-          <li>
-            <span>Address</span>
-            <span>Harbance Pura Lahore</span>
-          </li>
-          <li>
-            <span>Zip Code</span>
-            <span>54850</span>
-          </li>
-          <li>
-            <span>Email</span>
-            <span>ranamuaviya127@gmail.com</span>
-          </li>
-          <li>
-            <span>Phone</span>
-            <span>03062235406</span>
-          </li>
-        </ul>
-        <a href={'/CV.pdf'} download={true} className=" mt-5 bg-blue-500 flex text-white p-5 rounded-lg font-bold max-w-fit">
-          Download CV &nbsp; <Download />
-        </a>
+    <section id="intro" className="section-shell section-block">
+      <div className="section-header">
+        <p className="eyebrow">About</p>
+        <h2 className="title-with-icon">
+          <UserIcon />
+          Professional Snapshot
+        </h2>
       </div>
-    </div>
+
+      <div className="about-grid">
+        {/* ── Left: Photo ── */}
+        <div className="about-photo-col">
+          <div className="about-photo-accent" />
+          <div className="about-photo">
+            <Image
+              src="/images/ME.png"
+              alt={portfolioData.profile.name}
+              fill
+              sizes="320px"
+              className="about-photo-img"
+            />
+          </div>
+          {/* Floating availability chip */}
+          <div className="about-avail">
+            <span className="about-avail-dot" />
+            Open to opportunities
+          </div>
+        </div>
+
+        {/* ── Right: Content ── */}
+        <div className="about-content">
+          <p className="about-bio">
+            I build practical, production-grade products that solve real business
+            problems — from internal automation to client-facing platforms. My
+            strength is translating complex requirements into systems that are
+            clean, scalable, and maintainable across the full stack.
+          </p>
+
+          {/* Stats */}
+          <div className="about-stats">
+            {stats.map((s) => (
+              <div key={s.label} className="about-stat">
+                <span className="card-icon"><CodeIcon /></span>
+                <span className="about-stat-value">{s.value}</span>
+                <span className="about-stat-label">{s.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Fact rows */}
+          <dl className="about-facts">
+            {portfolioData.aboutFacts.map((fact) => (
+              <div key={fact.label} className="about-fact-row">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <a href={portfolioData.profile.cvPath} download className="btn-primary">
+            Download CV <Download />
+          </a>
+        </div>
+      </div>
+    </section>
   );
 };
 

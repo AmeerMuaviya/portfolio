@@ -3,25 +3,27 @@ import About from "@/components/About";
 import Banner from "@/components/Banner";
 import Contact from "@/components/Contact";
 import Education from "@/components/Education";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
-import HireMe from "@/components/HireMe";
 import Languages from "@/components/Skills";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
+import UiEffects from "@/components/UiEffects";
 
 export default function Home() {
   return (
-    <main className="container mx-auto mt-3">
+    <main className="site-shell">
+      <UiEffects />
       <Navbar />
       <Banner />
       <About />
+      <Experience />
       <Education />
       <Languages />
       <Services />
       <Projects />
-      <HireMe/>
-      <Contact/>
+      <Contact />
       <Footer />
     </main>
   );

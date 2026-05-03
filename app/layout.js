@@ -1,19 +1,25 @@
-import './globals.css'
-import { Inter} from 'next/font/google'
-import { fira } from '@/components/Fonts'
-const inter = Inter({ subsets: ['latin'] })
+import "./globals.css";
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: 'Ameer Muaviya | Full Stack Adventures',
-  description: 'Welcome to my full stack developer portfolio! I am a highly skilled and passionate developer proficient in both React and Node.js. With a keen eye for design and a knack for problem-solving, I specialize in crafting seamless experiences and building robust web applications. Through my portfolio, you\'ll discover a collection of my finest creations, showcasing my expertise in frontend and backend development. From pixel-perfect user interfaces to scalable server-side architectures, I take pride in delivering impactful solutions that transcend boundaries. Join me on this journey as we explore the intersection of creativity and code, and witness the transformative power of technology in action.',
-}
+  title: "Ameer Muaviya | Full-Stack Web Developer",
+  description:
+    "Portfolio of Ameer Muaviya, a full-stack web developer focused on scalable products, Shopify GraphQL workflows, automation systems, and modern web experiences.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className}`}>
+    <html lang="en" data-theme="dark">
+      <body className={inter.className}>
         {children}
-        </body>
+      </body>
     </html>
-  )
+  );
 }
