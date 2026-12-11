@@ -1,34 +1,55 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ameer Muaviya
 
-## Getting Started
+![Ameer Muaviya, Full Stack Software Engineer](app/opengraph-image.jpg)
 
-First, run the development server:
+Full stack engineer who builds web platforms end to end: the product, its integrations and the servers it runs on.
+
+**[ameermuaviya.me](https://ameermuaviya.me)** · [CV (PDF)](https://ameermuaviya.me/ameer-muaviya-cv.pdf) · [LinkedIn](https://www.linkedin.com/in/ameermuaviya/) · [hello@ameermuaviya.me](mailto:hello@ameermuaviya.me)
+
+Open to remote work, available full-time. Based in Lahore, Pakistan.
+
+---
+
+## About this site
+
+This repository is my portfolio. It's one page, built to be fast and to answer the person using it.
+
+- **The hero is me.** My line portrait fills the first screen, lit by the cursor, with eyes that follow it and my name behind it.
+- **Projects are drawings, not screenshots.** Each one shows what the product does and reacts to the visitor. On the e-signature project you can sign, change the wording and watch the seal break.
+- **The About portrait is written in words.** It redraws itself from the skills and facts beside it as you read.
+- **One source of facts.** Every line of copy comes from [`content/cv.ts`](content/cv.ts), so the page, search results, structured data and [`llms.txt`](https://ameermuaviya.me/llms.txt) never disagree.
+- **Black and white only,** with League Gothic for headings and Hanken Grotesk for text.
+
+### Quality
+
+- Lighthouse on mobile, production build: Performance 96, Accessibility 100, Best Practices 100, SEO 100
+- Works fully by keyboard, with a visible focus ring
+- `prefers-reduced-motion` turns off drift, smoothing, magnetism and the cursor ring
+- Phones get their own layout, with no sideways scroll at 360px
+
+### Built with
+
+Next.js (App Router), React Server Components, TypeScript and CSS Modules. No UI kit, no animation library and no 3D engine: the drawings are plain canvas and the icons are inline SVG ([Lucide](https://lucide.dev), [Simple Icons](https://simpleicons.org)). The contact form sends through [Resend](https://resend.com).
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The contact form needs three settings in `.env.local` (see [`.env.example`](.env.example)):
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Setting | What it is |
+| --- | --- |
+| `RESEND_API_KEY` | A Resend API key |
+| `CONTACT_TO` | Where messages are delivered |
+| `CONTACT_FROM` | The sender address, on a domain verified in Resend |
 
-## Learn More
+Other commands: `npm run build`, `npm start`, `npm run typecheck`.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The portrait, the copy and the drawings are mine. Please don't reuse them as your own portfolio.
