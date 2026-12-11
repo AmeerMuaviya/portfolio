@@ -1,0 +1,117 @@
+"use client";
+
+import { Icon } from "@/components/icons/Icon";
+import { useEffect, useRef, useState } from "react";
+import { mountScene } from "./Drawing";
+import type { SignatureScene } from "./signature";
+import styles from "./Work.module.css";
+
+const AGREED = "talk to";
+const CHANGED = "forget about";
+const sentence = (verb: string) => `I would like to ${verb} Ameer Muaviya.`;
+
+export function SignDemo() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const padRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<SignatureScene | null>(null);
+  const [changed, setChanged] = useState(false);
+  const [own, setOwn] = useState(false);
+  // The sentence in force when the visitor last signed.
+  const [signed, setSigned] = useState(AGREED);
+  const verb = changed ? CHANGED : AGREED;
+  const verbRef = useRef(verb);
+
+  useEffect(() => {
+    verbRef.current = verb;
+    sceneRef.current?.setText(sentence(verb));
+    // With motion reduced the canvas only repaints when asked to.
+    canvasRef.current?.dispatchEvent(new Event("repaint"));
+  }, [verb]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const pad = padRef.current;
+    if (!canvas || !pad) return;
+    const unmount = mountScene(canvas, async () => {
+      const { createSignature } = await import("./signature");
+      const scene = createSignature(sentence(AGREED));
+      scene.setText(sentence(verbRef.current));
+      sceneRef.current = scene;
+      return scene;
+    });
+
+    let active = -1;
+    const repaint = () => canvas.dispatchEvent(new Event("repaint"));
+    const at = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      return [e.clientX - rect.left, e.clientY - rect.top] as const;
+    };
+    const down = (e: PointerEvent) => {
+      if (!sceneRef.current || e.button !== 0 || active !== -1) return;
+      active = e.pointerId;
+      pad.setPointerCapture(active);
+      sceneRef.current.begin(...at(e));
+      repaint();
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== active) return;
+      sceneRef.current?.extend(...at(e));
+      repaint();
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== active) return;
+      active = -1;
+      setOwn(Boolean(sceneRef.current?.finish()));
+      setSigned(verbRef.current);
+      repaint();
+    };
+    pad.addEventListener("pointerdown", down);
+    pad.addEventListener("pointermove", move);
+    pad.addEventListener("pointerup", up);
+    pad.addEventListener("pointercancel", up);
+    return () => {
+      pad.removeEventListener("pointerdown", down);
+      pad.removeEventListener("pointermove", move);
+      pad.removeEventListener("pointerup", up);
+      pad.removeEventListener("pointercancel", up);
+      unmount();
+    };
+  }, []);
+
+  const clear = () => {
+    sceneRef.current?.reset();
+    canvasRef.current?.dispatchEvent(new Event("repaint"));
+    setSigned(verb);
+    setOwn(false);
+  };
+
+  return (
+    <div className={styles.visual}>
+      <p className={styles.contract}>
+        I would like to <span className={changed ? styles.altered : undefined}>{verb}</span> Ameer Muaviya.
+      </p>
+      <canvas
+        ref={canvasRef}
+        className={styles.drawing}
+        role="img"
+        aria-label="A signature on a line, with an engraved seal that breaks apart if the wording above it changes."
+      />
+      <div ref={padRef} className={styles.pad} />
+      <div className={styles.demoBar}>
+        <button type="button" className={styles.demoButton} onClick={() => setChanged(!changed)}>
+          <Icon name="pencil" />
+          {changed ? "Put the wording back" : "Change the wording"}
+        </button>
+        {own ? (
+          <button type="button" className={styles.demoButton} onClick={clear}>
+            <Icon name="eraser" />
+            Clear my signature
+          </button>
+        ) : null}
+        <p className={styles.demoStatus} aria-live="polite">
+          {verb === signed ? "Signed and sealed." : "Changed after signing. The seal breaks."}
+        </p>
+      </div>
+    </div>
+  );
+}

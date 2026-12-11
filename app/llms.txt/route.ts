@@ -1,0 +1,47 @@
+import {
+  contact,
+  delivery,
+  education,
+  job,
+  languages,
+  profile,
+  skills,
+} from "@/content/cv";
+import { projects } from "@/content/projects";
+
+export const dynamic = "force-static";
+
+/** The whole profile as plain Markdown, for AI assistants and recruiting tools. */
+export function GET() {
+  const entries = projects.map((project) =>
+    [
+      `### ${project.name}`,
+      `${project.kind}${project.slug === "pagewright" ? ", not public yet" : ""}`,
+      ...(project.stack ? [`Built with: ${project.stack.join(", ")}`] : []),
+      ...project.points.map((point) => `- ${point}`),
+    ].join("\n"),
+  );
+
+  const text = [
+    `# ${profile.name}`,
+    `> ${profile.title}. ${profile.lede}`,
+    profile.summary,
+    [
+      "## Contact",
+      `- Email: ${contact.email}`,
+      `- Phone and WhatsApp: ${contact.phone.label}`,
+      `- LinkedIn: ${contact.linkedin}`,
+      `- GitHub: ${contact.github}`,
+      `- CV (PDF): ${contact.site}${contact.cv}`,
+      `- Location: ${profile.location}`,
+      `- Availability: ${profile.availability.join(", ")}`,
+    ].join("\n"),
+    ["## Experience", `${job.role}, ${job.company}, ${job.place}, ${job.period}`, job.about, delivery].join("\n\n"),
+    ["## Projects", ...entries].join("\n\n"),
+    ["## Skills", ...skills.map((skill) => `- ${skill.group}: ${skill.items}`)].join("\n"),
+    ["## Education", `${education.degree}, ${education.school}. ${education.status}`].join("\n"),
+    ["## Languages", languages].join("\n"),
+  ].join("\n\n");
+
+  return new Response(`${text}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

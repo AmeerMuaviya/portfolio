@@ -1,0 +1,126 @@
+.section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 80px);
+  padding: clamp(60px, 10vh, 120px) var(--pad) 0;
+}
+
+/* The portrait stays while the words go by. */
+.stage {
+  position: sticky;
+  top: 84px;
+  height: calc(100svh - 84px);
+  margin-left: calc(var(--pad) * -1);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  padding: 8vh 0 22vh;
+}
+
+.topic {
+  padding: 4.2vh 0;
+}
+
+.heading {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(64px, 10vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  margin-bottom: clamp(20px, 4vh, 40px);
+}
+
+.heading,
+.term {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+}
+
+.heading {
+  --icon: 0.95em;
+}
+
+.term {
+  --icon: 1.1em;
+}
+
+.term img {
+  transition: opacity 0.35s var(--ease);
+}
+
+.summary {
+  max-width: 36ch;
+  font-size: clamp(22px, 1.9vw, 32px);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.term {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(46px, 5.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  transition: color 0.35s var(--ease);
+}
+
+.role {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.desc {
+  max-width: 54ch;
+  margin-top: 10px;
+  color: #b6b6b2;
+  font-size: 18px;
+  line-height: 1.5;
+  transition: color 0.35s var(--ease);
+}
+
+.section[data-reading] .topic:not([data-on]) .term img {
+  opacity: 0.5;
+}
+
+/* What the portrait is written in now is bright, the rest steps back. */
+.section[data-reading] .topic:not([data-on]) .term {
+  color: #767672;
+}
+
+.topic[data-on] .desc {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .section {
+    display: block;
+  }
+
+  .stage {
+    z-index: 1;
+    top: 0;
+    height: 46svh;
+    margin: 0 calc(var(--pad) * -1);
+    padding-top: 76px;
+    background: linear-gradient(var(--ground) 88%, transparent);
+    pointer-events: none;
+  }
+
+  .text {
+    padding: 3vh 0 8vh;
+  }
+
+  .desc {
+    font-size: 17px;
+  }
+}

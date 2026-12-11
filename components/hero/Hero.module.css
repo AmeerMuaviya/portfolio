@@ -1,0 +1,342 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  --ph: min(86svh, 54vw);
+  --pw: calc(var(--ph) / 0.84074);
+}
+
+.title {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  z-index: 0;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-stretch: 75%;
+  font-size: min(calc((52.5vw - var(--pad) - 0.256 * var(--pw)) / 2.38), 44svh);
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.first,
+.last {
+  position: absolute;
+  top: calc(44svh - 0.44em);
+  display: block;
+  white-space: nowrap;
+  padding: 0.06em 0.02em 0.16em;
+  color: var(--ink);
+}
+
+.first {
+  right: calc(52.5vw + 0.268 * var(--pw));
+}
+
+.last {
+  left: calc(47.5vw + 0.258 * var(--pw));
+}
+
+.portraitStage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* With motion on, the name and portrait leave the page flow. HeroPortrait moves them
+   into the nav as the Work section pushes up. --away fades the copy out on the way. */
+.hero[data-flight] .title,
+.hero[data-flight] .portraitStage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100svh;
+  min-height: 560px;
+}
+
+.hero[data-leaving] .title {
+  z-index: 11;
+}
+
+.hero[data-leaving] .portraitStage {
+  z-index: 12;
+}
+
+/* Moved as finished layers on the way to the nav, then drawn sharp again once there. */
+.hero[data-flying] .first,
+.hero[data-flying] .last {
+  will-change: transform;
+}
+
+.hero[data-leaving] .intro,
+.hero[data-leaving] .actions {
+  pointer-events: none;
+}
+
+.scrim,
+.intro,
+.actions {
+  opacity: calc(1 - var(--away, 0));
+}
+
+.portraitFrame {
+  position: absolute;
+  bottom: 0;
+  left: calc(47.5% - var(--pw) / 2);
+  transform-origin: 0 0;
+  width: var(--pw);
+  height: var(--ph);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.portraitHidden {
+  opacity: 0;
+}
+
+.portraitImage {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.canvasReady {
+  opacity: 1;
+}
+
+/* The nav's own name and small portrait are already showing underneath. */
+.hero[data-docked] .title,
+.hero[data-docked] .canvas,
+.hero[data-docked] .portraitFrame {
+  opacity: 0;
+  transition-duration: 0.2s;
+}
+
+.hero[data-flying] .canvas,
+.hero[data-flying] .portraitFrame {
+  transition-duration: 0.08s;
+}
+
+.scrim {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(160px, 24svh, 240px);
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 100% at 14% 100%, rgba(8, 8, 8, 0.78), rgba(8, 8, 8, 0) 75%),
+    linear-gradient(
+      to bottom,
+      rgba(8, 8, 8, 0) 0%,
+      rgba(8, 8, 8, 0.45) 48%,
+      rgba(8, 8, 8, 0.92) 86%,
+      var(--ground) 100%
+    );
+}
+
+.intro {
+  position: absolute;
+  z-index: 4;
+  left: var(--pad);
+  bottom: clamp(24px, 4.5vh, 46px);
+  width: min(620px, 42vw);
+  display: grid;
+  gap: 6px;
+}
+
+.role {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, min(5.6vw, 11svh), 104px);
+  line-height: 0.96;
+  letter-spacing: -0.002em;
+  /* Two lines, so it stays clear of the face. */
+  max-width: 6.4em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.lede {
+  max-width: 400px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.42;
+  font-weight: 400;
+  color: #cfcfcb;
+}
+
+.actions {
+  position: absolute;
+  z-index: 4;
+  right: var(--pad);
+  bottom: clamp(24px, 4.5vh, 46px);
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 959px), (max-aspect-ratio: 1 / 1) {
+  .hero {
+    --ph: min(60svh, 126vw);
+    --pw: calc(var(--ph) / 0.84074);
+  }
+
+  .title {
+    font-size: min(calc((100vw - var(--pad) * 2) / 2.38), 17svh);
+    line-height: 0.84;
+  }
+
+  .first,
+  .last {
+    left: 0;
+    right: 0;
+    width: max-content;
+    margin-inline: auto;
+  }
+
+  .first {
+    top: max(62px, calc(100svh - 0.971 * var(--ph) - 1.76em));
+  }
+
+  .last {
+    top: calc(max(62px, calc(100svh - 0.971 * var(--ph) - 1.76em)) + 0.84em);
+  }
+
+  .portraitFrame {
+    left: calc(50% - var(--pw) / 2);
+  }
+
+  .scrim {
+    height: min(44svh, 340px);
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 8, 8, 0) 0%,
+      rgba(8, 8, 8, 0.72) 40%,
+      rgba(8, 8, 8, 0.95) 80%,
+      var(--ground) 100%
+    );
+  }
+
+  .intro {
+    bottom: 92px;
+    right: var(--pad);
+    width: auto;
+    gap: 2px;
+  }
+
+  .role {
+    max-width: none;
+    font-size: clamp(32px, 10.2vw, 68px);
+  }
+
+  .lede {
+    font-size: 16px;
+  }
+
+  .actions {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 24px;
+  }
+
+  .actions > * {
+    flex: 1;
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro {
+    bottom: 86px;
+  }
+
+  .lede {
+    font-size: 15px;
+  }
+
+  .actions {
+    bottom: 20px;
+  }
+}
+
+/* Landing: the portrait pops, the name comes in from both sides, then the headline.
+   These use scale and translate, so they add to the transforms HeroPortrait sets.
+   data-landed skips it when the page opens already scrolled. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-landed]) {
+    --pop: cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+
+  .hero:not([data-landed]) .portraitStage {
+    transform-origin: 48% 100%;
+    animation: portraitPop 0.75s var(--pop) backwards;
+  }
+
+  .hero:not([data-landed]) .first {
+    --from: -60vw;
+    animation: nameIn 0.8s cubic-bezier(0.22, 1.22, 0.36, 1) 0.5s backwards;
+  }
+
+  .hero:not([data-landed]) .last {
+    --from: 60vw;
+    animation: nameIn 0.8s cubic-bezier(0.22, 1.22, 0.36, 1) 0.6s backwards;
+  }
+
+  .hero:not([data-landed]) .role {
+    animation: headlineIn 0.7s var(--ease) 1.15s backwards;
+  }
+
+  .hero:not([data-landed]) .lede,
+  .hero:not([data-landed]) .actions {
+    animation: appear 0.5s ease-out 1.5s backwards;
+  }
+}
+
+@keyframes portraitPop {
+  from {
+    opacity: 0;
+    scale: 0.72;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    translate: var(--from) 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Uncovered from its baseline up, like type being set. */
+@keyframes headlineIn {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 60%;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
