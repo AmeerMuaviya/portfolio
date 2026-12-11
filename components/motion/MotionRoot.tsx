@@ -26,14 +26,16 @@ export function MotionRoot() {
       if (hotEl && hotEl.isConnected) {
         const rect = hotEl.getBoundingClientRect();
         const isButton = hotEl.tagName === "BUTTON" || hotEl.className.includes("button");
-        const padX = isButton ? 5 : 10;
-        const padY = isButton ? 5 : -2;
+        // In the menu it traces the link's own pill, so the current page never shows two outlines.
+        const inMenu = hotEl.closest("nav") !== null;
+        const padX = inMenu ? 0 : isButton ? 5 : 10;
+        const padY = inMenu ? 0 : isButton ? 5 : -2;
         return {
           x: rect.left + rect.width * 0.5,
           y: rect.top + rect.height * 0.5,
           w: rect.width + padX * 2,
           h: Math.max(20, rect.height + padY * 2),
-          r: isButton ? Math.round((rect.height + padY * 2) * 0.5) : 12,
+          r: isButton || inMenu ? Math.round((rect.height + padY * 2) * 0.5) : 12,
         };
       }
       return { x: pointerX, y: pointerY, w: 14, h: 14, r: 7 };
