@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Dev only: lets a phone on the same Wi-Fi load the dev server by its LAN IP. Without it,
+  // Next blocks its own scripts for that address, the page never starts and no animation runs.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   images: {
     qualities: [75, 95],
   },

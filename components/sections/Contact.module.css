@@ -380,6 +380,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* One column: heading and email, then availability, location and phone, then the
+     buttons, then the form below. */
+  .meta {
+    order: 1;
+    margin-top: 0;
+    padding: 0 0 clamp(24px, 4vh, 36px);
+  }
+
+  .actionsWrap {
+    order: 2;
+    align-self: stretch;
+  }
+
   .actions > * {
     flex: 1 1 140px;
   }

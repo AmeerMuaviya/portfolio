@@ -188,13 +188,20 @@
 }
 
 @media (max-width: 959px), (max-aspect-ratio: 1 / 1) {
+  /* Stacked: name, then the portrait, then the headline and buttons in the space under it
+     (--foot), so the face never sits behind the text. The portrait takes what is left. */
   .hero {
-    --ph: min(60svh, 126vw);
+    --foot: min(calc(150px + 10vw), 230px);
+    --name: min(calc((100vw - var(--pad) * 2) / 2.38), 17svh);
+    --ph: max(
+      200px,
+      min(60svh, 126vw, calc((100svh - var(--foot) - 1.76 * var(--name) - 62px) / 0.971))
+    );
     --pw: calc(var(--ph) / 0.84074);
   }
 
   .title {
-    font-size: min(calc((100vw - var(--pad) * 2) / 2.38), 17svh);
+    font-size: var(--name);
     line-height: 0.84;
   }
 
@@ -207,26 +214,22 @@
   }
 
   .first {
-    top: max(62px, calc(100svh - 0.971 * var(--ph) - 1.76em));
+    top: max(62px, calc(100svh - var(--foot) - 0.971 * var(--ph) - 1.76em));
   }
 
   .last {
-    top: calc(max(62px, calc(100svh - 0.971 * var(--ph) - 1.76em)) + 0.84em);
+    top: calc(max(62px, calc(100svh - var(--foot) - 0.971 * var(--ph) - 1.76em)) + 0.84em);
   }
 
   .portraitFrame {
     left: calc(50% - var(--pw) / 2);
+    bottom: var(--foot);
   }
 
+  /* Only fades the shoulders into the ground; the text below stands on plain ground. */
   .scrim {
-    height: min(44svh, 340px);
-    background: linear-gradient(
-      to bottom,
-      rgba(8, 8, 8, 0) 0%,
-      rgba(8, 8, 8, 0.72) 40%,
-      rgba(8, 8, 8, 0.95) 80%,
-      var(--ground) 100%
-    );
+    height: calc(var(--foot) + 56px);
+    background: linear-gradient(to bottom, rgba(8, 8, 8, 0) 0, var(--ground) 56px);
   }
 
   .intro {
