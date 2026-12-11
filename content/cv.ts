@@ -1,5 +1,4 @@
-// Every fact on the site comes from here, and everything here comes from the CV.
-// Do not add claims, numbers or clients that are not in public/ameer-muaviya-cv.pdf.
+// Every fact on the site comes from here.
 
 export const profile = {
   name: "Ameer Muaviya",
@@ -7,7 +6,7 @@ export const profile = {
   focus: ["Node.js", "TypeScript", "Angular/React", "Multi-tenant SaaS"],
   location: "Lahore, Pakistan",
   availability: ["Open to remote", "Available full-time"],
-  lede: "Full stack engineer who designs, builds and runs multi-tenant SaaS end to end.",
+  lede: "Full stack engineer who builds web platforms end to end: the product, its integrations and the servers it runs on.",
   summary:
     "In 2.5 years, built three commercial platforms from scratch: an e-signature SaaS, a legal-tech platform for conveyancing firms, and a platform that runs 50+ real estate agency websites. Experienced in complex integrations across international real estate portals, WhatsApp Business, Shopify, Microsoft, Google, payments and AI.",
 } as const;
@@ -36,6 +35,8 @@ export type Project = {
   kind: string;
   stack?: readonly string[];
   points: readonly string[];
+  /** Public source code. Leave out until the project is public. */
+  repo?: string;
 };
 
 export const platforms: readonly Project[] = [
@@ -108,11 +109,13 @@ export const moreWork: readonly Project[] = [
   },
 ];
 
-export const delivery =
-  "Set up automated QA and production release pipelines across the company's products; deploy and maintain 10+ production and QA servers.";
+export const role =
+  "Second in the engineering team after the lead engineer: the main developer on every product the company builds.";
 
-// Called "Document Designer" in the current CV. Renamed to Pagewright; updated CV to follow.
-// Not public yet: show placeholders, no links.
+export const delivery =
+  "Also set up automated QA and production release pipelines across the company's products, and deploy and maintain 10+ production and QA servers.";
+
+// Not public yet. Add repo once it is.
 export const pagewright: Project = {
   slug: "pagewright",
   name: "Pagewright",
@@ -148,3 +151,8 @@ export const education = {
 } as const;
 
 export const languages = "English (professional), Urdu (native), Punjabi (fluent), Turkish (conversational)";
+
+export const outsideWork = {
+  text: "Usually at the gym, reading psychology books or listening to music. I learned Turkish because watching Turkish series meant one eye on the subtitles and one on the actors, and that felt like a problem worth solving. And yes, the long hair is on purpose.",
+  words: ["Gym", "Psychology books", "Music", "Turkish series", "Long hair"],
+} as const;

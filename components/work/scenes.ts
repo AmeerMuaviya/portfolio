@@ -1,4 +1,5 @@
 import { pagewright as project } from "@/content/cv";
+import { drawMark } from "./pagewrightMark";
 import { handshake } from "./handshake";
 import { listing } from "./listing";
 import { clamp, INK, ink, lerp, noise, type Scene, smooth, SOFT, TAU } from "./scene";
@@ -88,6 +89,8 @@ function pagewright(): Scene {
         if (page === 0) {
           ctx.font = `400 ${pageW * 0.2}px ${display}`;
           ctx.fillText(project.name, x + margin, y + pageW * 0.14);
+          const mark = pageW * 0.15;
+          drawMark(ctx, x + pageW - margin - mark, y - pageW * 0.005, mark, "#0b0b0b");
           y += pageW * 0.23;
           ctx.font = font;
         }

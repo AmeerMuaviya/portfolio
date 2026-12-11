@@ -80,10 +80,31 @@ export function CardStack({ children }: { children: ReactNode }) {
       return false;
     };
 
-    // A focused control must never sit underneath another card.
+    // A focused control must never sit underneath another card. The browser scrolls to it
+    // after focus moves, smoothly, so check once that scroll has settled.
+    let focusCheck = 0;
     const onFocusIn = (e: FocusEvent) => {
-      const card = cards.find(({ el }) => el.contains(e.target as Node));
-      if (card && card.cover > 0) window.scrollTo({ top: card.start - card.top, behavior: "instant" });
+      const target = e.target as HTMLElement;
+      const i = cards.findIndex(({ el }) => el.contains(target));
+      if (i === -1) return;
+      window.clearTimeout(focusCheck);
+      let lastY = -1;
+      let still = 0;
+      const check = () => {
+        const y = window.scrollY;
+        still = y === lastY ? still + 1 : 0;
+        lastY = y;
+        if (still < 3) {
+          focusCheck = window.setTimeout(check, 50);
+          return;
+        }
+        const card = cards[i];
+        const next = cards[i + 1]?.el.getBoundingClientRect().top ?? Infinity;
+        if (target.getBoundingClientRect().bottom > next - 8) {
+          window.scrollTo({ top: card.start - card.top, behavior: "instant" });
+        }
+      };
+      focusCheck = window.setTimeout(check, 50);
     };
 
     const removeFrame = onFrame(frame, 2);
@@ -99,6 +120,7 @@ export function CardStack({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", wake);
       stack.removeEventListener("focusin", onFocusIn);
+      window.clearTimeout(focusCheck);
     };
   }, []);
 

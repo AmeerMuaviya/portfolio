@@ -1,38 +1,16 @@
-/* The picture is larger than its space (1.3x), so a tilting corner is never cut off. */
 .icon {
   display: block;
   flex: none;
-  width: calc(var(--icon, 30px) * 1.3);
-  height: calc(var(--icon, 30px) * 1.3);
-  margin: calc(var(--icon, 30px) * -0.15);
-  pointer-events: none;
-  transition: transform 0.25s var(--ease);
-}
-
-.preload {
-  position: absolute;
-  opacity: 0;
+  width: var(--icon, 22px);
+  height: var(--icon, 22px);
   pointer-events: none;
 }
 
-:global(a:hover) .icon,
-:global(a:focus-visible) .icon,
-:global(button:not(:disabled):hover) .icon,
-:global(button:focus-visible) .icon,
-:global([data-card]:hover) .icon {
-  transform: scale(1.08) rotate(6deg);
+/* The line keeps about the weight of the text beside it, whatever the icon's size. */
+.line {
+  stroke-width: clamp(1.6px, calc(var(--icon, 22px) * 0.075), 3.4px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .icon {
-    transition: none;
-  }
-
-  :global(a:hover) .icon,
-  :global(a:focus-visible) .icon,
-  :global(button:not(:disabled):hover) .icon,
-  :global(button:focus-visible) .icon,
-  :global([data-card]:hover) .icon {
-    transform: none;
-  }
+.line * {
+  vector-effect: non-scaling-stroke;
 }

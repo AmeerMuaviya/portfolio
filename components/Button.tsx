@@ -26,12 +26,9 @@ export function Button(props: ButtonProps) {
   const classes = [styles.button, variant === "solid" ? styles.solid : styles.glass, icon && styles.withIcon, className]
     .filter(Boolean)
     .join(" ");
-  const tone = variant === "solid" ? "ink" : "paper";
-  const eager = typeof props.href === "string" && props.href.startsWith("#");
   const content = (
     <>
-      {icon ? <Icon name={icon} tone={tone} eager={eager} /> : null}
-      {icon === "copy" ? <Icon name="check" tone={tone} preload /> : null}
+      {icon ? <Icon name={icon} /> : null}
       {children}
     </>
   );

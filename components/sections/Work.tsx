@@ -1,4 +1,7 @@
+import { TechLogo } from "@/components/work/TechLogo";
+import { Button } from "@/components/Button";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { PagewrightLogo } from "@/components/work/pagewrightMark";
 import { CardStack } from "@/components/work/CardStack";
 import { Drawing } from "@/components/work/Drawing";
 import { SignDemo } from "@/components/work/SignDemo";
@@ -20,11 +23,11 @@ const drawings: Record<SceneName, string> = {
   "internal-erp": "Six strands, one for each department, braid into a single rope.",
 };
 
-const icons: Record<string, IconName> = {
+const icons: Record<string, IconName | "pagewright-logo"> = {
   signverse: "pen",
   dealverse: "key",
   "agency-website-platform": "globe",
-  pagewright: "pages",
+  pagewright: "pagewright-logo",
   propverse: "house",
   "enterprise-service-management": "gear",
   "shopify-catalog-automation": "bag",
@@ -38,8 +41,8 @@ export function Work() {
     <section id="work" className={styles.section} aria-labelledby="work-heading">
       <div className={styles.opening}>
         <h2 id="work-heading" className={styles.heading}>
+          <Icon name="briefcase" />
           Work
-          <Icon name="briefcase" size="lg" />
         </h2>
         <p className={styles.note}>Drawings of what each product does, not screenshots. They react to you.</p>
       </div>
@@ -56,23 +59,43 @@ export function Work() {
           >
             <div className={styles.info} data-later="">
               <div>
-                <Icon name={icons[project.slug]} className={styles.icon} size="card" />
+                {icons[project.slug] === "pagewright-logo" ? (
+                  <PagewrightLogo className={`${styles.icon} ${styles.logoMark}`} />
+                ) : (
+                  <Icon name={icons[project.slug] as IconName} className={styles.icon} />
+                )}
                 <h3 id={`${project.slug}-name`} className={styles.name}>{project.name}</h3>
                 <p className={styles.kind}>
                   {project.kind}
-                  {project.slug === "pagewright" ? ", not public yet" : ""}
+                  {project.slug === "pagewright" && !project.repo ? ", not public yet" : ""}
                 </p>
               </div>
               <div className={styles.copy}>
                 {project.stack ? (
                   <dl className={styles.tools}>
                     <dt className={styles.srOnly}>Built with</dt>
-                    <dd>{project.stack.join(", ")}</dd>
+                    <dd>
+                      <ul className={styles.toolList}>
+                        {project.stack.map((tool) => (
+                          <li key={tool} className={styles.tool}>
+                            <TechLogo name={tool} className={styles.logo} />
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
                   </dl>
                 ) : null}
                 {project.points.map((point) => (
                   <p key={point}>{point}</p>
                 ))}
+                {project.repo ? (
+                  <p>
+                    <Button icon="github" href={project.repo} target="_blank" rel="noopener noreferrer">
+                      Source on GitHub
+                    </Button>
+                  </p>
+                ) : null}
               </div>
             </div>
             {hasDrawing(project.slug) ? (

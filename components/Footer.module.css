@@ -1,0 +1,62 @@
+.footer {
+  padding: clamp(48px, 9vh, 96px) var(--pad) 28px;
+  border-top: 1px solid var(--line);
+}
+
+/* As wide as the page allows, like the name in the hero. */
+.name {
+  font-family: var(--display);
+  font-weight: 400;
+  /* The name is about 4 times as wide as it is tall: this fills the space between the margins. */
+  font-size: min(calc((100vw - 2 * var(--pad)) / 4), 560px);
+  line-height: 0.82;
+  padding-bottom: 0.16em;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(16px, 3vh, 32px);
+}
+
+.note {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 -14px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #cfcfcb;
+  transition: color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

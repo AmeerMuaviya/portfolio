@@ -1,8 +1,6 @@
 import { moreWork, pagewright, platforms, type Project } from "./cv";
 
-// The longer project texts. What Ameer did comes from cv.ts. What each product does comes
-// from the public Dealverse, Signverse and Propverse websites, and from Pagewright's README.
-// Same rule as cv.ts: do not add claims, numbers or clients that are not in those places.
+// The longer project texts, shown on each card.
 const stories: Record<string, readonly string[]> = {
   signverse: [
     "An e-signature product for South African professionals. Place the fields exactly where they belong on a document, send it to every party, and keep a sealed record that can be verified later.",
@@ -45,7 +43,7 @@ const stories: Record<string, readonly string[]> = {
   ],
 };
 
-export const projects: readonly Project[] = [...platforms, pagewright, ...moreWork].map((project) => ({
+export const projects: readonly Project[] = [...platforms, ...moreWork, pagewright].map((project) => ({
   ...project,
   points: stories[project.slug] ?? project.points,
 }));

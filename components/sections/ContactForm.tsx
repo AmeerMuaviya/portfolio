@@ -16,59 +16,20 @@ type SubmitStatus = "idle" | "sending" | "sent" | "failed";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactActions() {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<number>(0);
-
-  const handleCopy = async () => {
-    let didCopy = false;
-    try {
-      await navigator.clipboard.writeText(contact.email);
-      didCopy = true;
-    } catch {
-      try {
-        const helper = document.createElement("textarea");
-        helper.value = contact.email;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        didCopy = document.execCommand("copy");
-        document.body.removeChild(helper);
-      } catch {
-        didCopy = false;
-      }
-    }
-
-    if (didCopy) {
-      setCopied(true);
-      window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopied(false), 2200);
-    }
-  };
-
   return (
-    <div className={styles.actionsWrap}>
-      <div className={styles.actions}>
-        <Button type="button" variant="solid" icon={copied ? "check" : "copy"} onClick={handleCopy}>
-          {copied ? "Copied" : "Copy email"}
-        </Button>
-        <Button icon="whatsapp" href={contact.phone.whatsapp} target="_blank" rel="noopener noreferrer">
-          WhatsApp
-        </Button>
-        <Button icon="linkedin" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </Button>
-        <Button icon="github" href={contact.github} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </Button>
-        <Button icon="download" href={contact.cv} download="Ameer-Muaviya-CV.pdf">
-          Download CV
-        </Button>
-      </div>
-      <span className={styles.srOnly} role="status" aria-live="polite">
-        {copied ? "Email address copied to clipboard." : ""}
-      </span>
+    <div className={styles.actions}>
+      <Button variant="solid" icon="download" href={contact.cv} download="Ameer-Muaviya-CV.pdf">
+        Download CV
+      </Button>
+      <Button icon="whatsapp" href={contact.phone.whatsapp} target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </Button>
+      <Button icon="linkedin" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </Button>
+      <Button icon="github" href={contact.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </Button>
     </div>
   );
 }

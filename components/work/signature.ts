@@ -3,7 +3,8 @@ import { clamp, INK, ink, lerp, noise, type Scene, smooth, SOFT, TAU } from "./s
 type Point = { x: number; y: number };
 
 export type SignatureScene = Scene & {
-  begin: (x: number, y: number) => void;
+  inBounds: (x: number, y: number) => boolean;
+  begin: (x: number, y: number) => boolean;
   extend: (x: number, y: number) => void;
   finish: () => boolean;
   reset: () => void;
@@ -57,6 +58,7 @@ export function createSignature(text: string): SignatureScene {
   let signedText = text;
   let currentText = text;
   let damage = 0;
+  let size = { w: 0, h: 0 };
 
   const layout = (w: number, h: number) => {
     const phone = w < 520;
@@ -71,6 +73,25 @@ export function createSignature(text: string): SignatureScene {
       radius,
       sealX: phone ? w * 0.82 : left + width * 1.42,
       sealY: line - radius * 0.8,
+    };
+  };
+
+  const bounds = (w: number, h: number) => {
+    const { width, left, line } = layout(w, h);
+    return {
+      minX: left - width * 0.04,
+      maxX: left + width * 1.1,
+      minY: Math.max(h * 0.24, line - width * 0.42),
+      maxY: Math.min(h - 70, line + width * 0.1 + 12),
+    };
+  };
+
+  const clampToBounds = (x: number, y: number) => {
+    if (!size.w || !size.h) return { x, y };
+    const b = bounds(size.w, size.h);
+    return {
+      x: Math.max(b.minX, Math.min(b.maxX, x)),
+      y: Math.max(b.minY, Math.min(b.maxY, y)),
     };
   };
 
@@ -129,21 +150,31 @@ export function createSignature(text: string): SignatureScene {
   };
 
   return {
+    inBounds(x, y) {
+      if (!size.w || !size.h) return false;
+      const b = bounds(size.w, size.h);
+      return x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY;
+    },
     begin(x, y) {
+      if (!size.w || !size.h) return false;
+      const b = bounds(size.w, size.h);
+      if (x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) return false;
       if (sealed) own = [];
       drawing = true;
       sealed = false;
       sealAge = 0;
       signedText = currentText;
       own.push([{ x, y }]);
+      return true;
     },
     extend(x, y) {
       const last = own[own.length - 1];
       if (!drawing || !last) return;
+      const target = clampToBounds(x, y);
       const prev = last[last.length - 1];
       // Ease towards the pointer so the line comes out smooth, then fill in the gap.
-      const tx = lerp(prev.x, x, 0.6);
-      const ty = lerp(prev.y, y, 0.6);
+      const tx = lerp(prev.x, target.x, 0.6);
+      const ty = lerp(prev.y, target.y, 0.6);
       const steps = Math.max(1, Math.ceil(Math.hypot(tx - prev.x, ty - prev.y) / 5));
       for (let i = 1; i <= steps; i++) {
         last.push({ x: lerp(prev.x, tx, i / steps), y: lerp(prev.y, ty, i / steps) });
@@ -172,7 +203,9 @@ export function createSignature(text: string): SignatureScene {
       currentText = next;
     },
     draw(ctx, { w, h, t, dt, progress, still, text: font }) {
+      size = { w, h };
       const { width, left, line, radius, sealX, sealY } = layout(w, h);
+      const b = bounds(w, h);
       const weight = Math.max(4, width * 0.0125);
       if (still) clock = 10;
       else if (progress > 0.2) clock += dt;
@@ -194,7 +227,12 @@ export function createSignature(text: string): SignatureScene {
           sealAge = 0;
         }
       } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(b.minX, b.minY, b.maxX - b.minX, b.maxY - b.minY);
+        ctx.clip();
         for (const points of own) stroke(ctx, points, points.length, weight);
+        ctx.restore();
       }
 
       const broken = currentText === signedText ? 0 : 1;

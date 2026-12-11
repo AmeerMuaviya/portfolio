@@ -1,6 +1,19 @@
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { TechLogo } from "@/components/work/TechLogo";
 import { WordPortrait } from "@/components/about/WordPortrait";
-import { delivery, education, job, languages, moreWork, pagewright, platforms, profile, skills } from "@/content/cv";
+import {
+  delivery,
+  education,
+  job,
+  languages,
+  moreWork,
+  outsideWork,
+  pagewright,
+  platforms,
+  profile,
+  role,
+  skills,
+} from "@/content/cv";
 import styles from "./About.module.css";
 
 const split = (items: string) => items.split(/, (?![^(]*\))/);
@@ -12,6 +25,7 @@ const topics = [
   ...skills.map((skill) => split(skill.items)),
   [education.degree, ...split(education.school)],
   split(languages),
+  [...outsideWork.words],
 ];
 
 const icons: Record<string, IconName> = {
@@ -23,12 +37,14 @@ const icons: Record<string, IconName> = {
   Security: "padlock",
   Education: "cap",
   Languages: "bubbles",
+  "Outside work": "dumbbell",
 };
 
 const facts = [
-  ...skills.map((skill) => ({ term: skill.group, text: skill.items })),
+  ...skills.map((skill) => ({ term: skill.group, text: skill.items, list: split(skill.items) })),
   { term: "Education", text: `${education.degree}, ${education.school}. ${education.status}` },
   { term: "Languages", text: languages },
+  { term: "Outside work", text: outsideWork.text },
 ];
 
 export function About() {
@@ -45,32 +61,53 @@ export function About() {
       <div className={styles.text}>
         <div className={styles.topic} data-topic="0">
           <h2 id="about-heading" className={styles.heading}>
+            <Icon name="glasses" />
             About
-            <Icon name="glasses" size="lg" />
           </h2>
           <p className={styles.summary}>{profile.summary}</p>
+          <p className={styles.now}>
+            Currently building{" "}
+            <a href={`#${pagewright.slug}`} className={styles.nowLink} data-magnet="">
+              {pagewright.name}
+            </a>
+            , my own {pagewright.kind}.
+          </p>
         </div>
 
         <div className={styles.topic} data-topic="1">
           <h3 className={styles.term}>
-            <Icon name="laptop" size="term" />
+            <Icon name="devgiant" />
             {job.company}
           </h3>
           <p className={styles.role}>
             {job.role}, {job.place}, <time dateTime="2024-05">May 2024</time> – Present
           </p>
           <p className={styles.desc}>{job.about}</p>
+          <p className={styles.desc}>{role}</p>
           <p className={styles.desc}>{delivery}</p>
         </div>
 
         <dl>
-          {facts.map(({ term, text }, i) => (
-            <div key={term} className={styles.topic} data-topic={i + 2}>
+          {facts.map((fact, i) => (
+            <div key={fact.term} className={styles.topic} data-topic={i + 2}>
               <dt className={styles.term}>
-                <Icon name={icons[term]} size="term" />
-                {term}
+                <Icon name={icons[fact.term]} />
+                {fact.term}
               </dt>
-              <dd className={styles.desc}>{text}</dd>
+              <dd className={styles.desc}>
+                {"list" in fact ? (
+                  <ul className={styles.skills}>
+                    {fact.list.map((item) => (
+                      <li key={item} className={styles.skill}>
+                        <TechLogo name={item} className={styles.logo} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  fact.text
+                )}
+              </dd>
             </div>
           ))}
         </dl>

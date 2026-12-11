@@ -41,39 +41,84 @@ export function SignDemo() {
     });
 
     let active = -1;
+    // A finger may be scrolling the page. It only signs once it moves sideways first.
+    let pending: { id: number; x: number; y: number } | null = null;
     const repaint = () => canvas.dispatchEvent(new Event("repaint"));
     const at = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       return [e.clientX - rect.left, e.clientY - rect.top] as const;
     };
+    const start = (id: number, x: number, y: number) => {
+      if (!sceneRef.current?.begin(x, y)) return false;
+      active = id;
+      try {
+        pad.setPointerCapture(active);
+      } catch {
+        // Ignore if capture is rejected.
+      }
+      repaint();
+      return true;
+    };
     const down = (e: PointerEvent) => {
       if (!sceneRef.current || e.button !== 0 || active !== -1) return;
-      active = e.pointerId;
-      pad.setPointerCapture(active);
-      sceneRef.current.begin(...at(e));
-      repaint();
+      const [x, y] = at(e);
+      if (e.pointerType === "touch") {
+        if (sceneRef.current.inBounds(x, y)) pending = { id: e.pointerId, x, y };
+        return;
+      }
+      start(e.pointerId, x, y);
     };
-    const move = (e: PointerEvent) => {
-      if (e.pointerId !== active) return;
-      sceneRef.current?.extend(...at(e));
-      repaint();
+    const cancel = (e: PointerEvent) => {
+      if (pending?.id === e.pointerId) pending = null;
+      up(e);
     };
     const up = (e: PointerEvent) => {
       if (e.pointerId !== active) return;
       active = -1;
+      if (pad.hasPointerCapture(e.pointerId)) {
+        try {
+          pad.releasePointerCapture(e.pointerId);
+        } catch {
+          // Ignore if already released.
+        }
+      }
       setOwn(Boolean(sceneRef.current?.finish()));
       setSigned(verbRef.current);
       repaint();
     };
+    const move = (e: PointerEvent) => {
+      const pos = at(e);
+      if (pending?.id === e.pointerId) {
+        const dx = pos[0] - pending.x;
+        const dy = pos[1] - pending.y;
+        if (Math.hypot(dx, dy) < 6) return;
+        const { x, y } = pending;
+        pending = null;
+        // Mostly up or down: the browser is scrolling the page, so leave it be.
+        if (Math.abs(dx) < Math.abs(dy) || !start(e.pointerId, x, y)) return;
+      }
+      if (e.pointerId !== active) {
+        pad.style.cursor = sceneRef.current?.inBounds(...pos) ? "crosshair" : "default";
+        return;
+      }
+      if (e.pointerType !== "touch" && (e.buttons & 1) === 0) {
+        up(e);
+        return;
+      }
+      sceneRef.current?.extend(...pos);
+      repaint();
+    };
     pad.addEventListener("pointerdown", down);
     pad.addEventListener("pointermove", move);
-    pad.addEventListener("pointerup", up);
-    pad.addEventListener("pointercancel", up);
+    pad.addEventListener("pointerup", cancel);
+    pad.addEventListener("pointercancel", cancel);
+    pad.addEventListener("lostpointercapture", up);
     return () => {
       pad.removeEventListener("pointerdown", down);
       pad.removeEventListener("pointermove", move);
-      pad.removeEventListener("pointerup", up);
-      pad.removeEventListener("pointercancel", up);
+      pad.removeEventListener("pointerup", cancel);
+      pad.removeEventListener("pointercancel", cancel);
+      pad.removeEventListener("lostpointercapture", up);
       unmount();
     };
   }, []);

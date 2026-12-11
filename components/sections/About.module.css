@@ -45,15 +45,31 @@
 }
 
 .heading {
-  --icon: 0.95em;
+  --icon: 0.62em;
 }
 
 .term {
-  --icon: 1.1em;
+  --icon: 0.55em;
 }
 
-.term img {
+.term svg {
   transition: opacity 0.35s var(--ease);
+}
+
+/* What he is building now, under the summary. */
+.now {
+  max-width: 40ch;
+  margin-top: 0.9em;
+  font-size: clamp(18px, 1.35vw, 22px);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.nowLink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
 .summary {
@@ -88,7 +104,29 @@
   transition: color 0.35s var(--ease);
 }
 
-.section[data-reading] .topic:not([data-on]) .term img {
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.logo {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2em;
+}
+
+.section[data-reading] .topic:not([data-on]) .term svg {
   opacity: 0.5;
 }
 

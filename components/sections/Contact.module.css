@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   gap: 0.24em;
-  --icon: 0.9em;
+  --icon: 0.62em;
 }
 
 .email {
@@ -51,14 +51,6 @@
   gap: 10px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 /* Sits at the foot of the column, level with the end of the form. */
 .meta {
@@ -71,14 +63,14 @@
 
 .metaItem {
   position: relative;
-  padding-left: 60px;
+  padding-left: 42px;
 }
 
 .metaIcon {
-  --icon: 46px;
+  --icon: 30px;
   position: absolute;
   left: 0;
-  top: 4px;
+  top: 8px;
 }
 
 .metaLabel {
@@ -93,6 +85,14 @@
   line-height: 1.5;
   color: var(--ink);
   text-decoration: none;
+}
+
+/* The time in Lahore, under the city. */
+.metaNote {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--soft);
 }
 
 .metaLink:hover {
@@ -143,6 +143,12 @@
   width: 90%;
   margin: 0 auto;
   clip-path: inset(-40px -60px calc(var(--in) - var(--tall)) -60px);
+}
+
+/* On the white paper, selected text turns dark instead. */
+.letter ::selection {
+  background: var(--ground);
+  color: var(--ink);
 }
 
 .letter {
@@ -388,7 +394,7 @@
     padding: 0 0 clamp(24px, 4vh, 36px);
   }
 
-  .actionsWrap {
+  .actions {
     order: 2;
     align-self: stretch;
   }

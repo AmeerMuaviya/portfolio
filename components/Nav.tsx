@@ -37,7 +37,7 @@ export function Nav() {
       aria-current={activeId === id ? "location" : undefined}
       data-magnet=""
     >
-      <Icon name={icon} className={styles.icon} eager />
+      <Icon name={icon} className={styles.icon} />
       {label}
     </a>
   );
@@ -70,8 +70,15 @@ export function Nav() {
 
         <div className={`${styles.side} ${styles.end}`}>
           {sectionLink("contact", "Contact", "envelope")}
-          <a href={contact.cv} className={styles.link} aria-label="CV (PDF)" data-magnet="">
-            <Icon name="document" className={styles.icon} eager />
+          <a
+            href={contact.cv}
+            className={styles.link}
+            aria-label="CV (PDF, opens in a new tab)"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnet=""
+          >
+            <Icon name="document" className={styles.icon} />
             CV
           </a>
         </div>
