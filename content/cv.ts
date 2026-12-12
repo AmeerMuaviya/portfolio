@@ -7,6 +7,10 @@ export const profile = {
   location: "Lahore, Pakistan",
   availability: ["Open to remote", "Available full-time"],
   lede: "Full stack engineer who builds web platforms end to end: the product, its integrations and the servers it runs on.",
+  /** The search result title and snippet. Names the role and the city, which people search for. */
+  searchTitle: "Full Stack Engineer in Lahore, Pakistan",
+  searchDescription:
+    "Full stack engineer in Lahore building web platforms end to end: the product, its integrations and the servers it runs on.",
   summary:
     "In 2.5 years, built three commercial platforms from scratch: an e-signature SaaS, a legal-tech platform for conveyancing firms, and a platform that runs 50+ real estate agency websites. Experienced in complex integrations across international real estate portals, WhatsApp Business, Shopify, Microsoft, Google, payments and AI.",
 } as const;
