@@ -30,6 +30,7 @@ const data = {
       "@id": person,
       name: profile.name,
       url: `${contact.site}/`,
+      image: `${contact.site}/opengraph-image.jpg`,
       jobTitle: profile.title,
       description: profile.summary,
       email: `mailto:${contact.email}`,

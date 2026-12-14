@@ -23,8 +23,8 @@ const hankenGrotesk = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(contact.site),
-  title: `${profile.name} — ${profile.title}`,
-  description: profile.lede,
+  title: `${profile.name} | ${profile.searchTitle}`,
+  description: profile.searchDescription,
   authors: [{ name: profile.name, url: contact.site }],
   creator: profile.name,
   alternates: {
