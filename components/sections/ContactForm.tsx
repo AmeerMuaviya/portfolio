@@ -66,13 +66,24 @@ export function ContactForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
+  // The message grows a ruled line at a time, from 3 lines up to 8, then scrolls.
+  useEffect(() => {
+    const box = messageRef.current;
+    if (!box) return;
+    const line = 38;
+    box.style.height = "auto";
+    const lines = Math.min(8, Math.max(3, Math.ceil((box.scrollHeight - 1) / line)));
+    box.style.height = `${lines * line}px`;
+    box.toggleAttribute("data-full", box.scrollHeight > lines * line + 1);
+  }, [message]);
+
   const focusFirstError = (nextErrors: FieldErrors) => {
-    if (nextErrors.message) {
-      messageRef.current?.focus();
-    } else if (nextErrors.name) {
+    if (nextErrors.name) {
       nameRef.current?.focus();
     } else if (nextErrors.email) {
       emailRef.current?.focus();
+    } else if (nextErrors.message) {
+      messageRef.current?.focus();
     }
   };
 
@@ -190,33 +201,6 @@ export function ContactForm() {
             />
           </div>
 
-          <div className={styles.field}>
-            <label htmlFor="contact-message" className={styles.label}>
-              Your message
-            </label>
-            <textarea
-              ref={messageRef}
-              id="contact-message"
-              name="message"
-              rows={3}
-              required
-              maxLength={5000}
-              className={styles.textarea}
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value);
-                if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-              }}
-              aria-invalid={errors.message ? "true" : undefined}
-              aria-describedby={errors.message ? "contact-message-error" : undefined}
-            />
-            {errors.message ? (
-              <span id="contact-message-error" className={styles.error}>
-                {errors.message}
-              </span>
-            ) : null}
-          </div>
-
           <div className={styles.from}>
             <div className={styles.field}>
               <label htmlFor="contact-name" className={styles.label}>
@@ -274,6 +258,34 @@ export function ContactForm() {
               ) : null}
             </div>
           </div>
+
+          <div className={styles.field}>
+            <label htmlFor="contact-message" className={styles.label}>
+              Your message
+            </label>
+            <textarea
+              ref={messageRef}
+              id="contact-message"
+              name="message"
+              rows={3}
+              required
+              maxLength={5000}
+              className={styles.textarea}
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+              }}
+              aria-invalid={errors.message ? "true" : undefined}
+              aria-describedby={errors.message ? "contact-message-error" : undefined}
+            />
+            {errors.message ? (
+              <span id="contact-message-error" className={styles.error}>
+                {errors.message}
+              </span>
+            ) : null}
+          </div>
+
         </div>
       </div>
 

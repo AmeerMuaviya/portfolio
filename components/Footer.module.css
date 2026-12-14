@@ -14,6 +14,58 @@
   letter-spacing: -0.005em;
   white-space: nowrap;
   color: var(--ink);
+  position: relative;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Each copy of the name hides what sits below its own line, so letters rise from it. */
+.base,
+.lit {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.char {
+  display: inline-block;
+}
+
+/* Far from the cursor the name is grey; a white copy on top shows only around it. */
+.name[data-lit] .base {
+  color: #6e6e6a;
+}
+
+.lit {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.name[data-lit] .lit {
+  -webkit-mask-image: radial-gradient(circle min(34vw, 520px) at var(--x) var(--y), #000 15%, transparent 100%);
+  mask-image: radial-gradient(circle min(34vw, 520px) at var(--x) var(--y), #000 15%, transparent 100%);
+}
+
+/* The letters rise into place, one after another, as the footer arrives. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .char {
+    transform: translateY(118%);
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+
+  .name[data-in] .char {
+    transform: none;
+  }
 }
 
 .row {

@@ -1,11 +1,12 @@
 import { contact, profile } from "@/content/cv";
+import { FooterName } from "./FooterName";
 import styles from "./Footer.module.css";
 
 /** Closes the page the way the hero opens it: with the name, in the big type. */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <p className={styles.name}>{profile.name}</p>
+      <FooterName name={profile.name} />
       <div className={styles.row}>
         <p className={styles.note}>
           © {new Date().getFullYear()} {profile.name}. {profile.location}.

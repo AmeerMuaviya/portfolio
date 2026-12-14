@@ -19,7 +19,8 @@
 .heading {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(64px, 10vw, 168px);
+  /* Sized by height too, so the whole section fits a laptop screen. */
+  font-size: clamp(64px, min(10vw, 19vh), 168px);
   line-height: 0.9;
   letter-spacing: -0.005em;
   color: var(--ink);
@@ -35,7 +36,7 @@
 
 .email {
   font-family: var(--display);
-  font-size: clamp(38px, 4.9vw, 92px);
+  font-size: clamp(38px, min(4.9vw, 9.5vh), 92px);
   line-height: 1.1;
   color: var(--ink);
   text-decoration: none;
@@ -103,7 +104,7 @@
 /* The letter and its envelope. --tall is the envelope's height, --in is how far the
    letter always sits inside it. */
 .post {
-  --tall: 246px;
+  --tall: clamp(196px, 31vh, 246px);
   --in: 74px;
   position: relative;
   width: min(100%, 660px);
@@ -153,7 +154,7 @@
 
 .letter {
   position: relative;
-  padding: 24px clamp(20px, 2.4vw, 38px) calc(var(--in) + 18px);
+  padding: clamp(14px, 2.8vh, 24px) clamp(20px, 2.4vw, 38px) calc(var(--in) + 18px);
   border-radius: 5px 5px 0 0;
   background: #ecece8;
   color: #141414;
@@ -167,7 +168,7 @@
 
 .greeting {
   font-family: var(--display);
-  font-size: clamp(36px, 2.7vw, 48px);
+  font-size: clamp(32px, min(2.7vw, 5.4vh), 48px);
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -212,6 +213,9 @@
   display: block;
   height: 114px;
   resize: none;
+  overflow: hidden;
+  /* Past 8 lines it scrolls, without a bar across the paper. */
+  scrollbar-width: none;
   background: repeating-linear-gradient(transparent 0 36.5px, #8b8b85 36.5px 38px) local;
 }
 
@@ -239,7 +243,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 28px;
-  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.textarea[data-full] {
+  overflow-y: auto;
+}
+
+.textarea::-webkit-scrollbar {
+  display: none;
 }
 
 .error {
