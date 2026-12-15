@@ -14,6 +14,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  container-type: inline-size;
 }
 
 .heading {
@@ -47,9 +48,26 @@
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-self: stretch;
+}
+
+.side .actions > * {
+  min-height: 46px;
+  padding: 0 18px 0 14px;
+  font-size: 15px;
+  --icon: 20px;
+  gap: 7px;
+}
+
+@container (min-width: 550px) {
+  .actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-self: flex-start;
+  }
 }
 
 
@@ -212,11 +230,21 @@
 .textarea {
   display: block;
   height: 114px;
+  padding: 0 12px 0 2px;
   resize: none;
   overflow: hidden;
-  /* Past 8 lines it scrolls, without a bar across the paper. */
-  scrollbar-width: none;
   background: repeating-linear-gradient(transparent 0 36.5px, #8b8b85 36.5px 38px) local;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .textarea {
+    scrollbar-width: none;
+  }
+
+  .textarea[data-full] {
+    scrollbar-width: thin;
+    scrollbar-color: #8b8b85 transparent;
+  }
 }
 
 /* The line being written on turns bold. The clear outline still shows in high contrast mode. */
@@ -250,8 +278,30 @@
   overflow-y: auto;
 }
 
-.textarea::-webkit-scrollbar {
+.textarea:not([data-full])::-webkit-scrollbar {
   display: none;
+}
+
+.textarea[data-full]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+.textarea[data-full]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.textarea[data-full]::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #8b8b85;
+}
+
+.textarea[data-full]::-webkit-scrollbar-thumb:hover,
+.textarea[data-full]::-webkit-scrollbar-thumb:active {
+  background: #55554f;
 }
 
 .error {
@@ -408,11 +458,6 @@
 
   .actions {
     order: 2;
-    align-self: stretch;
-  }
-
-  .actions > * {
-    flex: 1 1 140px;
   }
 
   .post {

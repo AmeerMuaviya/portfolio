@@ -264,6 +264,14 @@
 }
 
 /* Short laptop screens: a wider column and tighter spacing keep each card on one screen. */
+@media (min-width: 861px) {
+  .card[data-scene="signverse"] .drawing,
+  .card[data-scene="signverse"] .pad {
+    bottom: var(--bar, 96px);
+    height: calc(100% - var(--bar, 96px));
+  }
+}
+
 @media (min-width: 861px) and (max-height: 820px) {
   .card {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);

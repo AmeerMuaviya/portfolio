@@ -11,6 +11,8 @@ const CHANGED = "forget about";
 const sentence = (verb: string) => `I would like to ${verb} Ameer Muaviya.`;
 
 export function SignDemo() {
+  const visualRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const padRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<SignatureScene | null>(null);
@@ -27,6 +29,21 @@ export function SignDemo() {
     // With motion reduced the canvas only repaints when asked to.
     canvasRef.current?.dispatchEvent(new Event("repaint"));
   }, [verb]);
+
+  useEffect(() => {
+    const visual = visualRef.current;
+    const bar = barRef.current;
+    if (!visual || !bar) return;
+    const update = () => {
+      const bottom = parseFloat(getComputedStyle(bar).bottom) || 0;
+      visual.style.setProperty("--bar", `${Math.ceil(bar.offsetHeight + bottom + 12)}px`);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    observer.observe(visual);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -131,7 +148,7 @@ export function SignDemo() {
   };
 
   return (
-    <div className={styles.visual}>
+    <div ref={visualRef} className={styles.visual}>
       <p className={styles.contract}>
         I would like to <span className={changed ? styles.altered : undefined}>{verb}</span> Ameer Muaviya.
       </p>
@@ -142,7 +159,7 @@ export function SignDemo() {
         aria-label="A signature on a line, with an engraved seal that breaks apart if the wording above it changes."
       />
       <div ref={padRef} className={styles.pad} />
-      <div className={styles.demoBar}>
+      <div ref={barRef} className={styles.demoBar}>
         <button type="button" className={styles.demoButton} onClick={() => setChanged(!changed)}>
           <Icon name="pencil" />
           {changed ? "Put the wording back" : "Change the wording"}
