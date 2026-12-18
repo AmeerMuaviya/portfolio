@@ -4,7 +4,7 @@ import { contact, profile } from "@/content/cv";
 import { details } from "@/content/details";
 import { projects } from "@/content/projects";
 import { DetailView } from "./DetailView";
-import { SpeculationRules } from "@/components/motion/SpeculationRules";
+import { PageSwap } from "@/components/motion/PageSwap";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,9 +42,8 @@ export default async function ProjectPage({ params }: Props) {
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   return (
-    <>
-      <SpeculationRules scope="home" />
+    <PageSwap>
       <DetailView project={project} detail={detail} previous={previous} next={next} />
-    </>
+    </PageSwap>
   );
 }

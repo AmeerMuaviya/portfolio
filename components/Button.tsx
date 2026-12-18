@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import styles from "./Button.module.css";
 import { Icon, type IconName } from "./icons/Icon";
@@ -35,6 +36,15 @@ export function Button(props: ButtonProps) {
 
   if (typeof props.href === "string") {
     const { href, ...anchorProps } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+    // A page of this site changes in place, without reloading. Files, new tabs and other
+    // sites stay plain links.
+    if (href.startsWith("/") && !href.startsWith("//") && !anchorProps.target && anchorProps.download === undefined && !/\.[a-z0-9]+$/i.test(href.split("#")[0])) {
+      return (
+        <Link href={href} className={classes} data-magnet="" {...anchorProps}>
+          {content}
+        </Link>
+      );
+    }
     return (
       <a href={href} className={classes} data-magnet="" {...anchorProps}>
         {content}

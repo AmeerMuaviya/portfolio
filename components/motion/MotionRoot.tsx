@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { onFrame, wake } from "./ticker";
 import { whenActive } from "./prerender";
@@ -171,6 +172,18 @@ export function MotionRoot() {
       resetHot();
     };
   }, []);
+
+  // After moving to another page in place, lay its deferred blocks out at once, so a jump
+  // to a section (such as /#contact) lands on the right spot.
+  const pathname = usePathname();
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (!arrived.current) {
+      arrived.current = true;
+      return;
+    }
+    for (const el of document.querySelectorAll("[data-later]")) el.removeAttribute("data-later");
+  }, [pathname]);
 
   return <div ref={ringRef} className="cursorRing" aria-hidden="true" />;
 }

@@ -3,6 +3,7 @@ import { Button } from "@/components/Button";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { PagewrightLogo } from "@/components/work/pagewrightMark";
 import { CardStack } from "@/components/work/CardStack";
+import { Shared } from "@/components/motion/PageSwap";
 import { Drawing } from "@/components/work/Drawing";
 import { SignDemo } from "@/components/work/SignDemo";
 import type { SceneName } from "@/components/work/scenes";
@@ -59,13 +60,17 @@ export function Work() {
           >
             <div className={styles.info} data-later="">
               <div>
-                {icons[project.slug] === "pagewright-logo" ? (
-                  <PagewrightLogo className={`${styles.icon} ${styles.logoMark}`} />
-                ) : (
-                  <Icon name={icons[project.slug] as IconName} className={styles.icon} />
-                )}
+                <Shared name={`project-icon-${project.slug}`}>
+                  {icons[project.slug] === "pagewright-logo" ? (
+                    <PagewrightLogo className={`${styles.icon} ${styles.logoMark}`} />
+                  ) : (
+                    <Icon name={icons[project.slug] as IconName} className={styles.icon} />
+                  )}
+                </Shared>
                 <h3 id={`${project.slug}-name`} className={styles.name}>
-                  <span>{project.name}</span>
+                  <Shared name={`project-name-${project.slug}`}>
+                    <span>{project.name}</span>
+                  </Shared>
                 </h3>
                 <p className={styles.kind}>
                   {project.kind}

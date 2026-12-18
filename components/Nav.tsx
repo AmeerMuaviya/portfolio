@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { contact, profile } from "@/content/cv";
@@ -33,10 +34,13 @@ export function Nav() {
       if (section) observer.observe(section);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [home]);
+
+  // On the home page these are jumps within the page; elsewhere they lead back to it.
+  const Anchor = home ? "a" : Link;
 
   const sectionLink = (id: string, label: string, icon: IconName) => (
-    <a
+    <Anchor
       href={`${base}#${id}`}
       className={styles.link}
       aria-current={activeId === id ? "location" : undefined}
@@ -44,7 +48,7 @@ export function Nav() {
     >
       <Icon name={icon} className={styles.icon} />
       {label}
-    </a>
+    </Anchor>
   );
 
   return (
@@ -58,7 +62,7 @@ export function Nav() {
         {/* The hero's own name and portrait land here, and the portrait hands over to the
             same picture, resized for this spot. With reduced motion this copy is simply shown.
             See components/hero/HeroPortrait.tsx. */}
-        <a
+        <Anchor
           href={home ? "#main" : "/"}
           className={styles.brand}
           aria-label={home ? `${profile.name}, back to top` : `${profile.name}, home page`}
@@ -75,7 +79,7 @@ export function Nav() {
               {lastName}
             </span>
           </span>
-        </a>
+        </Anchor>
 
         <div className={`${styles.side} ${styles.end}`}>
           {sectionLink("contact", "Contact", "envelope")}

@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { Button } from "@/components/Button";
+import { Shared } from "@/components/motion/PageSwap";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/icons/Icon";
 import { drawings, icons } from "@/components/sections/Work";
@@ -39,7 +41,6 @@ export function DetailView({
 
   return (
     <>
-      <link rel="expect" href="#name" blocking="render" />
       <main id="main" className={d.page}>
         <section className={d.top} aria-labelledby="name">
           <div className={d.lead}>
@@ -47,14 +48,18 @@ export function DetailView({
               All work
             </Button>
             <h1 id="name" className={d.name}>
-              <span>
-                {project.name}
-                {icon === "pagewright-logo" ? (
-                  <PagewrightLogo className={d.nameMark} />
-                ) : icon ? (
-                  <Icon name={icon} className={d.nameIcon} />
-                ) : null}
-              </span>
+              <Shared name={`project-name-${project.slug}`}>
+                <span>
+                  {project.name}
+                  <Shared name={`project-icon-${project.slug}`}>
+                    {icon === "pagewright-logo" ? (
+                      <PagewrightLogo className={d.nameMark} />
+                    ) : icon ? (
+                      <Icon name={icon} className={d.nameIcon} />
+                    ) : null}
+                  </Shared>
+                </span>
+              </Shared>
             </h1>
             <p className={d.what}>{detail.pitch}</p>
           </div>
@@ -202,17 +207,17 @@ export function DetailView({
         </section>
 
         <nav className={d.pager} aria-label="More projects" data-pager="">
-          <a href={`/projects/${previous.slug}`} className={d.step} data-magnet="" data-dir="previous">
+          <Link href={`/projects/${previous.slug}`} className={d.step} data-magnet="" transitionTypes={["back"]}>
             <span className={d.stepWord}>Previous project</span>
             <span className={d.stepName}>{previous.name}</span>
-          </a>
+          </Link>
           <Button href="/#contact" variant="solid" icon="plane">
             Get in touch
           </Button>
-          <a href={`/projects/${next.slug}`} className={d.step} data-magnet="" data-dir="next">
+          <Link href={`/projects/${next.slug}`} className={d.step} data-magnet="" transitionTypes={["forward"]}>
             <span className={d.stepWord}>Next project</span>
             <span className={d.stepName}>{next.name}</span>
-          </a>
+          </Link>
         </nav>
       </main>
       <Footer />

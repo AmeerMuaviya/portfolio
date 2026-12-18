@@ -36,14 +36,9 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   html {
     scroll-behavior: smooth;
   }
-
   [data-site-header] {
     view-transition-name: site-nav;
   }
@@ -64,47 +59,39 @@ html {
     animation: none;
   }
 
-  ::view-transition-group(project-name),
-  ::view-transition-group(project-icon) {
+  /* A work card's name and icon grow into the project page's heading. */
+  ::view-transition-group(.morph) {
     animation-duration: 560ms;
     animation-timing-function: var(--spring);
   }
 
-  ::view-transition-image-pair(project-name) {
+  ::view-transition-image-pair(.morph) {
     animation: vt-name-blur 560ms ease both;
   }
 
-  ::view-transition-old(project-name):only-child,
-  ::view-transition-old(project-icon):only-child {
+  /* Any other change of page: the old one fades out fast, the new one fades in. */
+  ::view-transition-old(.page-fade) {
     animation: vt-fade-out 160ms ease-in both;
   }
 
-  ::view-transition-new(project-name):only-child,
-  ::view-transition-new(project-icon):only-child {
+  ::view-transition-new(.page-fade) {
     animation: vt-fade-in 240ms ease-out 80ms both;
   }
 
-  ::view-transition-old(root) {
-    animation: vt-fade-out 160ms ease-in both;
-  }
-
-  ::view-transition-new(root) {
-    animation: vt-fade-in 240ms ease-out 80ms both;
-  }
-
-  :active-view-transition-type(forward)::view-transition-old(root) {
+  /* Previous and Next project slide the way they lead. */
+  ::view-transition-old(.nav-forward) {
     animation: vt-slide-out-left 400ms var(--spring) both, vt-fade-out 200ms ease-in both;
   }
 
-  :active-view-transition-type(forward)::view-transition-new(root) {
+  ::view-transition-new(.nav-forward) {
     animation: vt-slide-in-right 400ms var(--spring) both, vt-fade-in 200ms ease-out both;
   }
 
-  :active-view-transition-type(back)::view-transition-old(root) {
+  ::view-transition-old(.nav-back) {
     animation: vt-slide-out-right 400ms var(--spring) both, vt-fade-out 200ms ease-in both;
   }
 
-  :active-view-transition-type(back)::view-transition-new(root) {
+  ::view-transition-new(.nav-back) {
     animation: vt-slide-in-left 400ms var(--spring) both, vt-fade-in 200ms ease-out both;
   }
 }
@@ -170,6 +157,14 @@ html {
   }
   to {
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
