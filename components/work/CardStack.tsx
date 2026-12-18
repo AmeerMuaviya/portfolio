@@ -11,6 +11,8 @@ import styles from "./Work.module.css";
  * being covered sinks back. Only transform and opacity change while scrolling, so every
  * card is painted once and then just moved.
  */
+const smoothstep = (v: number) => v * v * (3 - 2 * v);
+
 export function CardStack({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -24,6 +26,7 @@ export function CardStack({ children }: { children: ReactNode }) {
       start: 0,
       top: 0,
       cover: -1,
+      arrive: -1,
       covered: false,
       live: false,
     }));
@@ -56,9 +59,22 @@ export function CardStack({ children }: { children: ReactNode }) {
         const after = cards[i + 1];
         const next = after ? Math.max(after.start - y, after.top) : Infinity;
         const cover = Math.round(clamp((here + card.height - next) / card.height) * 1000) / 1000;
-        if (cover !== card.cover) {
+        // How far the card still has to travel before it lands in the stack.
+        const arrive = i === 0 ? 0 : Math.round(clamp((card.start - y - card.top) / (vh * 0.85)) * 1000) / 1000;
+        if (cover !== card.cover || arrive !== card.arrive) {
           card.cover = cover;
-          card.el.style.transform = cover > 0 && !motionQuery.matches ? `scale(${1 - 0.045 * cover})` : "";
+          card.arrive = arrive;
+          // Cards are dealt from alternate sides: each swings in tilted and straightens as it
+          // lands, and once covered it leans back the other way, so the pile fans out.
+          const side = i % 2 ? 1 : -1;
+          const swing = smoothstep(arrive);
+          const shift = side * (swing * 7 - cover * 2.4);
+          const turn = side * (swing * 5 - cover * 1.8);
+          const scale = 1 - 0.045 * cover;
+          card.el.style.transform =
+            motionQuery.matches || (cover === 0 && arrive === 0)
+              ? ""
+              : `translate3d(${shift.toFixed(2)}%, 0, 0) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
           if (card.shade) card.shade.style.opacity = String(cover * 0.6);
         }
 

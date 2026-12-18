@@ -15,6 +15,15 @@
   white-space: nowrap;
   color: var(--ink);
   position: relative;
+  /* Runs from one edge of the screen to the other, past the page margins. */
+  margin-inline: calc(-1 * var(--pad));
+  overflow: hidden;
+}
+
+/* Two copies of the name side by side, moved by FooterName.tsx. */
+.track {
+  display: inline-block;
+  will-change: transform;
 }
 
 .srOnly {

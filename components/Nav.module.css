@@ -8,6 +8,11 @@
   pointer-events: none;
 }
 
+/* Pages other than home: no hero lands here, so the nav is docked from the start. */
+.header[data-away] {
+  --dock: 1;
+}
+
 .header::before {
   content: "";
   position: absolute;

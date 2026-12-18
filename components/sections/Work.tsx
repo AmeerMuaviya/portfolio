@@ -10,7 +10,7 @@ import styles from "@/components/work/Work.module.css";
 import { projects } from "@/content/projects";
 
 // What each drawing shows, for people who cannot see it.
-const drawings: Record<SceneName, string> = {
+export const drawings: Record<SceneName, string> = {
   dealverse:
     "Two hands pass the papers of a property transfer to each other: FICA documents, bond approval, transfer duty. Then the deal is registered and they shake hands.",
   "agency-website-platform": 
@@ -23,9 +23,9 @@ const drawings: Record<SceneName, string> = {
   "internal-erp": "Six strands, one for each department, braid into a single rope.",
 };
 
-const icons: Record<string, IconName | "pagewright-logo"> = {
+export const icons: Record<string, IconName | "pagewright-logo"> = {
   signverse: "pen",
-  dealverse: "key",
+  dealverse: "handshake",
   "agency-website-platform": "globe",
   pagewright: "pagewright-logo",
   propverse: "house",
@@ -64,7 +64,9 @@ export function Work() {
                 ) : (
                   <Icon name={icons[project.slug] as IconName} className={styles.icon} />
                 )}
-                <h3 id={`${project.slug}-name`} className={styles.name}>{project.name}</h3>
+                <h3 id={`${project.slug}-name`} className={styles.name}>
+                  <span>{project.name}</span>
+                </h3>
                 <p className={styles.kind}>
                   {project.kind}
                   {project.slug === "pagewright" && !project.repo ? ", not public yet" : ""}
@@ -89,13 +91,20 @@ export function Work() {
                 {project.points.map((point) => (
                   <p key={point}>{point}</p>
                 ))}
-                {project.repo ? (
-                  <p>
+                <p className={styles.more}>
+                  <Button
+                    href={`/projects/${project.slug}`}
+                    icon="document"
+                    aria-label={`The full story of ${project.name}`}
+                  >
+                    The full story
+                  </Button>
+                  {project.repo ? (
                     <Button icon="github" href={project.repo} target="_blank" rel="noopener noreferrer">
                       Source on GitHub
                     </Button>
-                  </p>
-                ) : null}
+                  ) : null}
+                </p>
               </div>
             </div>
             {hasDrawing(project.slug) ? (

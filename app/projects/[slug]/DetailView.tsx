@@ -1,0 +1,221 @@
+import type { CSSProperties } from "react";
+import { Button } from "@/components/Button";
+import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/icons/Icon";
+import { drawings, icons } from "@/components/sections/Work";
+import { Drawing } from "@/components/work/Drawing";
+import type { SceneName } from "@/components/work/scenes";
+import { figures } from "@/components/story/figures";
+import { StoryMotion } from "@/components/story/StoryMotion";
+import { PagewrightLogo } from "@/components/work/pagewrightMark";
+import { SignDemo } from "@/components/work/SignDemo";
+import { TechLogo } from "@/components/work/TechLogo";
+import work from "@/components/work/Work.module.css";
+import type { Project } from "@/content/cv";
+import type { Detail } from "@/content/details";
+import d from "./detail.module.css";
+import { Rich } from "./Rich";
+
+const hasDrawing = (slug: string): slug is SceneName => slug in drawings;
+
+/**
+ * A project page that leads with the facts: what it is and everything that was built,
+ * on the first screen. The depth, one explaining drawing and the demo come after.
+ */
+export function DetailView({
+  project,
+  detail,
+  previous,
+  next,
+}: {
+  project: Project;
+  detail: Detail;
+  previous: Project;
+  next: Project;
+}) {
+  const Sketch = detail.figure ? figures[detail.figure.key] : undefined;
+  const icon = icons[project.slug];
+  const stack = detail.stack ?? project.stack;
+
+  return (
+    <>
+      <link rel="expect" href="#name" blocking="render" />
+      <main id="main" className={d.page}>
+        <section className={d.top} aria-labelledby="name">
+          <div className={d.lead}>
+            <Button href="/#work" icon="briefcase" className={d.back}>
+              All work
+            </Button>
+            <h1 id="name" className={d.name}>
+              <span>
+                {project.name}
+                {icon === "pagewright-logo" ? (
+                  <PagewrightLogo className={d.nameMark} />
+                ) : icon ? (
+                  <Icon name={icon} className={d.nameIcon} />
+                ) : null}
+              </span>
+            </h1>
+            <p className={d.what}>{detail.pitch}</p>
+          </div>
+
+          <dl className={d.facts}>
+              {detail.facts.map(([term, value]) => (
+                <div key={term} className={d.fact}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+              {stack ? (
+                <div className={d.fact}>
+                  <dt>Stack</dt>
+                  <dd>
+                    <ul className={d.tools}>
+                      {stack.map((tool) => (
+                        <li key={tool}>
+                          <TechLogo name={tool} className={d.logo} />
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ) : null}
+              {detail.infra ? (
+                <div className={d.fact}>
+                  <dt>Infrastructure</dt>
+                  <dd>
+                    <ul className={d.tools}>
+                      {detail.infra.map((tool) => (
+                        <li key={tool}>
+                          <TechLogo name={tool} className={d.logo} />
+                          {tool}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ) : null}
+          </dl>
+
+          <div className={d.built}>
+            <h2 className={d.builtTitle}>What I built</h2>
+            <div className={d.groups} data-count={detail.built.length}>
+              {detail.built.map((group) => (
+                <section key={group.group} className={d.group} aria-label={group.group}>
+                  <h3 className={d.groupTitle}>
+                    <Icon name={group.icon} className={d.groupIcon} />
+                    {group.group}
+                  </h3>
+                  <ul className={d.items}>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className={d.story}>
+          {detail.story.map((part, i) => (
+            <section key={part.heading} className={d.chapter} aria-labelledby={`story-${i}`}>
+              <h2 id={`story-${i}`} className={d.chapterTitle}>
+                {part.heading}
+              </h2>
+              <div className={d.chapterText}>
+                {part.steps ? (
+                  <div className={d.prose}>
+                    {part.body.map((paragraph) => (
+                      <p key={paragraph}>
+                        <Rich text={paragraph} />
+                      </p>
+                    ))}
+                  </div>
+                ) : (
+                  part.body.map((paragraph) => <p key={paragraph}>
+                        <Rich text={paragraph} />
+                      </p>)
+                )}
+                {part.steps ? (
+                  <ol className={d.steps} style={{ "--count": part.steps.length } as CSSProperties}>
+                    {part.steps.map((step, n) => (
+                      <li key={step} style={{ "--n": n } as CSSProperties}>
+                        <Rich text={step} />
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        {detail.figure && Sketch ? (
+          <section className={d.explain} aria-labelledby="explain">
+            <div className={d.explainText}>
+              <h2 id="explain" className={d.sectionTitle}>
+                {detail.figure.heading}
+              </h2>
+              <p>{detail.figure.body}</p>
+            </div>
+            <div className={d.explainFigure}>
+              <Sketch />
+            </div>
+            <StoryMotion still />
+          </section>
+        ) : null}
+
+        {detail.demo ? (
+          <section className={d.demo} aria-labelledby="demo">
+            <div className={d.demoText}>
+              <h2 id="demo" className={d.sectionTitle}>
+                {detail.demo.heading}
+              </h2>
+              <p>{detail.demo.body}</p>
+            </div>
+            <div className={`${work.stage} ${d.stage}`} data-scene={project.slug}>
+              {hasDrawing(project.slug) ? (
+                <div className={work.visual}>
+                  <Drawing scene={project.slug} label={drawings[project.slug]} className={work.drawing} />
+                </div>
+              ) : (
+                <SignDemo />
+              )}
+            </div>
+          </section>
+        ) : null}
+
+        <section className={d.close} aria-labelledby="close">
+          <div className={d.closeText}>
+            <h2 id="close" className={d.sectionTitle}>
+              {detail.close.heading}
+            </h2>
+            <p>{detail.close.body}</p>
+          </div>
+          <ul className={d.offers}>
+            {detail.close.offers.map((offer) => (
+              <li key={offer}>{offer}</li>
+            ))}
+          </ul>
+        </section>
+
+        <nav className={d.pager} aria-label="More projects" data-pager="">
+          <a href={`/projects/${previous.slug}`} className={d.step} data-magnet="" data-dir="previous">
+            <span className={d.stepWord}>Previous project</span>
+            <span className={d.stepName}>{previous.name}</span>
+          </a>
+          <Button href="/#contact" variant="solid" icon="plane">
+            Get in touch
+          </Button>
+          <a href={`/projects/${next.slug}`} className={d.step} data-magnet="" data-dir="next">
+            <span className={d.stepWord}>Next project</span>
+            <span className={d.stepName}>{next.name}</span>
+          </a>
+        </nav>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -17,7 +17,8 @@ const data = {
       mainEntity: { "@id": person },
       hasPart: projects.map((project) => ({
         "@type": "CreativeWork",
-        "@id": `${contact.site}/#${project.slug}`,
+        "@id": `${contact.site}/projects/${project.slug}`,
+        url: `${contact.site}/projects/${project.slug}`,
         name: project.name,
         abstract: project.kind,
         description: project.points.join(" "),

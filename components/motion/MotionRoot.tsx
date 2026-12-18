@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { onFrame, wake } from "./ticker";
+import { whenActive } from "./prerender";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -19,6 +20,10 @@ export function MotionRoot() {
     let pointerY = window.innerHeight * 0.5;
     let ringVisible = false;
     let hotEl: HTMLElement | null = null;
+    // The hovered element's own shape, read once per element.
+    let shapeOf: HTMLElement | null = null;
+    let ownRadius = 0;
+    let filled = false;
 
     const current = { x: pointerX, y: pointerY, w: 14, h: 14, r: 7 };
 
@@ -27,15 +32,27 @@ export function MotionRoot() {
         const rect = hotEl.getBoundingClientRect();
         const isButton = hotEl.tagName === "BUTTON" || hotEl.className.includes("button");
         // In the menu it traces the link's own pill, so the current page never shows two outlines.
-        const inMenu = hotEl.closest("nav") !== null;
+        // The project pager is a nav too, but its big links get the ordinary outline.
+        const inMenu = hotEl.closest("nav:not([data-pager])") !== null;
         const padX = inMenu ? 0 : isButton ? 5 : 10;
         const padY = inMenu ? 0 : isButton ? 5 : -2;
+        const h = Math.max(20, rect.height + padY * 2);
+        // The outline copies the shape of something that already is a shaped button: one
+        // with its own background and rounded corners (and the menu's pill links). Anything
+        // else gets a gently rounded box, never a big stadium shape.
+        if (shapeOf !== hotEl) {
+          const style = getComputedStyle(hotEl);
+          ownRadius = parseFloat(style.borderTopLeftRadius) || 0;
+          filled = style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== "transparent";
+          shapeOf = hotEl;
+        }
+        const shaped = ownRadius > 0 && (filled || inMenu);
         return {
           x: rect.left + rect.width * 0.5,
           y: rect.top + rect.height * 0.5,
           w: rect.width + padX * 2,
-          h: Math.max(20, rect.height + padY * 2),
-          r: isButton || inMenu ? Math.round((rect.height + padY * 2) * 0.5) : 12,
+          h,
+          r: shaped ? Math.round(Math.min(h * 0.5, ownRadius + Math.max(padX, padY, 0))) : 12,
         };
       }
       return { x: pointerX, y: pointerY, w: 14, h: 14, r: 7 };
@@ -43,7 +60,7 @@ export function MotionRoot() {
 
     const resetHot = () => {
       if (!hotEl) return;
-      hotEl.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+      hotEl.style.transition = "transform 0.7s var(--spring)";
       hotEl.style.transform = "";
       hotEl = null;
     };
@@ -125,7 +142,9 @@ export function MotionRoot() {
       clearTimeout(laterTimer);
       if (later.length > 0) laterTimer = setTimeout(() => layOut(2), 60);
     };
-    laterTimer = setTimeout(() => layOut(2), 300);
+    const cancelLater = whenActive(() => {
+      if (later.length > 0) laterTimer = setTimeout(() => layOut(2), 300);
+    });
 
     // The browser scrolls to the target. The whole page has to be measured before that.
     const onAnchorClick = (e: MouseEvent) => {
@@ -141,6 +160,7 @@ export function MotionRoot() {
     fineQuery.addEventListener("change", setup);
 
     return () => {
+      cancelLater();
       clearTimeout(laterTimer);
       removeRingFrame();
       window.removeEventListener("pointermove", onPointerMove);

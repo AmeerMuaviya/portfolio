@@ -9,6 +9,8 @@ import styles from "./Work.module.css";
 const AGREED = "talk to";
 const CHANGED = "forget about";
 const sentence = (verb: string) => `I would like to ${verb} Ameer Muaviya.`;
+/** How long the pen must stay lifted before the signature counts as finished. */
+const SEAL_AFTER = 1100;
 
 export function SignDemo() {
   const visualRef = useRef<HTMLDivElement>(null);
@@ -18,6 +20,9 @@ export function SignDemo() {
   const sceneRef = useRef<SignatureScene | null>(null);
   const [changed, setChanged] = useState(false);
   const [own, setOwn] = useState(false);
+  // Between strokes: the signature is still being written, so it is not sealed yet.
+  const [signing, setSigning] = useState(false);
+  const sealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // The sentence in force when the visitor last signed.
   const [signed, setSigned] = useState(AGREED);
   const verb = changed ? CHANGED : AGREED;
@@ -67,6 +72,8 @@ export function SignDemo() {
     };
     const start = (id: number, x: number, y: number) => {
       if (!sceneRef.current?.begin(x, y)) return false;
+      clearTimeout(sealTimer.current);
+      setSigning(true);
       active = id;
       try {
         pad.setPointerCapture(active);
@@ -100,8 +107,17 @@ export function SignDemo() {
         }
       }
       setOwn(Boolean(sceneRef.current?.finish()));
-      setSigned(verbRef.current);
       repaint();
+      // Like a real pad, the pen can be lifted and put down again: the signature is only
+      // sealed once the visitor stops for a moment.
+      clearTimeout(sealTimer.current);
+      sealTimer.current = setTimeout(() => {
+        const sealed = Boolean(sceneRef.current?.seal());
+        setOwn(sealed);
+        setSigning(false);
+        if (sealed) setSigned(verbRef.current);
+        repaint();
+      }, SEAL_AFTER);
     };
     const move = (e: PointerEvent) => {
       const pos = at(e);
@@ -136,11 +152,14 @@ export function SignDemo() {
       pad.removeEventListener("pointerup", cancel);
       pad.removeEventListener("pointercancel", cancel);
       pad.removeEventListener("lostpointercapture", up);
+      clearTimeout(sealTimer.current);
       unmount();
     };
   }, []);
 
   const clear = () => {
+    clearTimeout(sealTimer.current);
+    setSigning(false);
     sceneRef.current?.reset();
     canvasRef.current?.dispatchEvent(new Event("repaint"));
     setSigned(verb);
@@ -171,7 +190,11 @@ export function SignDemo() {
           </button>
         ) : null}
         <p className={styles.demoStatus} aria-live="polite">
-          {verb === signed ? "Signed and sealed." : "Changed after signing. The seal breaks."}
+          {signing
+            ? "Signing. It seals when you stop."
+            : verb === signed
+              ? "Signed and sealed."
+              : "Changed after signing. The seal breaks."}
         </p>
       </div>
     </div>

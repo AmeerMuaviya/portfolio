@@ -142,14 +142,8 @@ export function WordPortrait({ topics, label, className }: Props) {
         }
       }
       ctx.drawImage(now.canvas, 0, 0);
-      ctx.globalCompositeOperation = "destination-in";
-      if (mask) ctx.drawImage(mask, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-      // A little tone under the type keeps the fine lines of the face.
-      ctx.globalAlpha = 0.36;
-      if (mask) ctx.drawImage(mask, 0, 0);
-      ctx.globalAlpha = 1;
-      // The head of each line as it is typed.
+      // The head of each line as it is typed. Drawn before the portrait cuts the page out,
+      // so it only shows inside the face, never as loose blocks on the black around it.
       if (age < REWRITE + 0.35) {
         ctx.fillStyle = INK;
         for (const { y, h, delay } of rows) {
@@ -157,6 +151,13 @@ export function WordPortrait({ topics, label, className }: Props) {
           if (k > 0 && k < 1) ctx.fillRect(smooth(k) * W, y + h * 0.1, h * 0.55, h * 0.8);
         }
       }
+      ctx.globalCompositeOperation = "destination-in";
+      if (mask) ctx.drawImage(mask, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      // A little tone under the type keeps the fine lines of the face.
+      ctx.globalAlpha = 0.36;
+      if (mask) ctx.drawImage(mask, 0, 0);
+      ctx.globalAlpha = 1;
     };
 
     const frame = (_now: number, dt: number) => {

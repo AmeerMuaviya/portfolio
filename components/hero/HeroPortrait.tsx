@@ -105,6 +105,15 @@ export function HeroPortrait({ children }: { children: ReactNode }) {
       width = stage.clientWidth;
       height = stage.clientHeight;
       if (!layout) {
+        // Arriving at a section from another page (/#work): go straight there. A smooth
+        // scroll would drag the visitor through the whole flight into the nav.
+        const target = window.location.hash.length > 1 ? document.getElementById(window.location.hash.slice(1)) : null;
+        if (target && target !== hero) {
+          const root = document.documentElement;
+          root.style.scrollBehavior = "auto";
+          target.scrollIntoView();
+          root.style.scrollBehavior = "";
+        }
         // No landing sequence when the page opens part-way down.
         if (window.scrollY > 40) hero.toggleAttribute("data-landed", true);
         lookX = width * GAZE[0][0];

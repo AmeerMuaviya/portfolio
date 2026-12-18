@@ -47,3 +47,4 @@ export const projects: readonly Project[] = [...platforms, ...moreWork, pagewrig
   ...project,
   points: stories[project.slug] ?? project.points,
 }));
+

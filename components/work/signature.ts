@@ -6,7 +6,10 @@ export type SignatureScene = Scene & {
   inBounds: (x: number, y: number) => boolean;
   begin: (x: number, y: number) => boolean;
   extend: (x: number, y: number) => void;
+  /** The pen is lifted. The strokes stay: a signature is made of several. */
   finish: () => boolean;
+  /** The visitor has stopped signing: seal what is there, or drop a stray tap. */
+  seal: () => boolean;
   reset: () => void;
   setText: (text: string) => void;
 };
@@ -159,7 +162,7 @@ export function createSignature(text: string): SignatureScene {
       if (!size.w || !size.h) return false;
       const b = bounds(size.w, size.h);
       if (x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) return false;
-      if (sealed) own = [];
+      // A new stroke adds to the signature. Until it is finished again, it is not sealed.
       drawing = true;
       sealed = false;
       sealAge = 0;
@@ -182,6 +185,10 @@ export function createSignature(text: string): SignatureScene {
     },
     finish() {
       drawing = false;
+      return own.length > 0;
+    },
+    seal() {
+      if (drawing) return false;
       if (own.reduce((n, s) => n + s.length, 0) < 12) {
         own = [];
         clock = 0;

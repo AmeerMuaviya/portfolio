@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { contact, profile } from "@/content/cv";
 import { Icon, type IconName } from "./icons/Icon";
@@ -11,6 +12,10 @@ const sectionIds = ["work", "about", "contact"];
 
 export function Nav() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  // Away from the home page there is no hero to land in the nav, so it shows in full,
+  // and its links lead back to the sections on the home page.
+  const home = usePathname() === "/";
+  const base = home ? "" : "/";
 
   useEffect(() => {
     // The current section is the one crossing a line 40% down the screen.
@@ -32,7 +37,7 @@ export function Nav() {
 
   const sectionLink = (id: string, label: string, icon: IconName) => (
     <a
-      href={`#${id}`}
+      href={`${base}#${id}`}
       className={styles.link}
       aria-current={activeId === id ? "location" : undefined}
       data-magnet=""
@@ -43,7 +48,7 @@ export function Nav() {
   );
 
   return (
-    <header className={styles.header} data-site-header="">
+    <header className={styles.header} data-site-header="" data-away={home ? undefined : ""}>
       <nav className={styles.nav} aria-label="Main">
         <div className={styles.side}>
           {sectionLink("work", "Work", "briefcase")}
@@ -53,7 +58,11 @@ export function Nav() {
         {/* The hero's own name and portrait land here, and the portrait hands over to the
             same picture, resized for this spot. With reduced motion this copy is simply shown.
             See components/hero/HeroPortrait.tsx. */}
-        <a href="#main" className={styles.brand} aria-label={`${profile.name}, back to top`}>
+        <a
+          href={home ? "#main" : "/"}
+          className={styles.brand}
+          aria-label={home ? `${profile.name}, back to top` : `${profile.name}, home page`}
+        >
           <span className={styles.brandInner} aria-hidden="true">
             <span className={styles.word} data-nav-word="">
               {firstName}

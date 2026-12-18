@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Backdrop } from "@/components/motion/Backdrop";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { PageTransitions } from "@/components/motion/PageTransitions";
+import { SpeculationRules } from "@/components/motion/SpeculationRules";
 import { Nav } from "@/components/Nav";
 import { contact, profile } from "@/content/cv";
 import "./globals.css";
@@ -53,10 +56,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${leagueGothic.variable} ${hankenGrotesk.variable}`}>
+      <head>
+        <PageTransitions />
+        <SpeculationRules />
+      </head>
       <body suppressHydrationWarning>
         <a href="#main" className="skipLink">
           Skip to content
         </a>
+        <Backdrop />
         <Nav />
         {children}
         <MotionRoot />

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { onFrame, wake } from "@/components/motion/ticker";
+import { isPrerendering } from "@/components/motion/prerender";
 import { clamp, type Env, type Scene } from "./scene";
 import type { SceneName } from "./scenes";
 
@@ -43,7 +44,7 @@ export function mountScene(canvas: HTMLCanvasElement, load: () => Promise<Scene>
 
   const redraw = () => {
     dirty = true;
-    wake();
+    if (!isPrerendering()) wake();
   };
 
   const resize = () => {
@@ -60,7 +61,7 @@ export function mountScene(canvas: HTMLCanvasElement, load: () => Promise<Scene>
   };
 
   const frame = (_now: number, dt: number) => {
-    if (!scene || !visible || env.w === 0 || card?.hasAttribute("data-covered")) return false;
+    if (isPrerendering() || !scene || !visible || env.w === 0 || card?.hasAttribute("data-covered")) return false;
     env.still = motionQuery.matches;
     if (env.still && !dirty) return false;
     dirty = false;
@@ -142,6 +143,7 @@ export function mountScene(canvas: HTMLCanvasElement, load: () => Promise<Scene>
   canvas.addEventListener("pointercancel", onLeave, options);
   canvas.addEventListener("repaint", redraw, options);
   document.addEventListener("visibilitychange", wake, options);
+  document.addEventListener("prerenderingchange", redraw, options);
   motionQuery.addEventListener("change", redraw, options);
 
   return () => {

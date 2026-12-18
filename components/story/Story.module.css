@@ -1,0 +1,134 @@
+/* The drawings beside each chapter of a project's story: white ink on the page itself,
+   no frame. Each one plays as a short loop of steps, see StoryMotion.tsx. */
+.figure {
+  margin: 0;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Words inside a drawing. Big enough to stay 15px or more on a 360px phone. */
+.label {
+  font-family: var(--display);
+  fill: var(--ink);
+  stroke: none;
+}
+
+.note {
+  font-family: var(--text);
+  font-weight: 600;
+  fill: var(--soft);
+  stroke: none;
+}
+
+.soft {
+  stroke: #6e6e6a;
+}
+
+.fill {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.ground {
+  fill: var(--ground);
+}
+
+.dashed {
+  stroke-dasharray: 7 9;
+}
+
+/* A part that appears at one step of the loop and, maybe, leaves at a later one. */
+@media (scripting: enabled) {
+  .cue {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .cue[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .slide:not([data-on]) {
+    transform: translate(var(--fx), var(--fy));
+  }
+
+  .grow:not([data-on]) {
+    transform: scale(0.3);
+  }
+
+  /* Lines that draw themselves in. */
+  .draw {
+    opacity: 1;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .draw[data-on] {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cue {
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.8s var(--ease);
+  }
+
+  .draw {
+    transition: stroke-dashoffset 1s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  /* Something that keeps going while the drawing is on screen. */
+  .spin {
+    animation: spin 8s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .pulse {
+    animation: pulse 1.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .figure:not([data-live]) .spin,
+  .figure:not([data-live]) .pulse {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* A drawing shown as a plain diagram: no transitions, nothing that keeps moving. */
+.figure[data-still] .cue,
+.figure[data-still] .draw {
+  transition: none;
+}
+
+.figure[data-still] .spin,
+.figure[data-still] .pulse {
+  animation: none;
+}
