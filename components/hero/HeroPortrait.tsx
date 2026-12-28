@@ -316,6 +316,10 @@ export function HeroPortrait({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", wake);
       motionQuery.removeEventListener("change", onResize);
       controller?.dispose();
+      // The header outlives the hero when the page changes in place, so hand it back clean.
+      header.style.removeProperty("--dock");
+      header.removeAttribute("data-flight");
+      header.removeAttribute("data-docked");
     };
   }, []);
 

@@ -8,9 +8,10 @@
   pointer-events: none;
 }
 
-/* Pages other than home: no hero lands here, so the nav is docked from the start. */
+/* Pages other than home: no hero lands here, so the nav is docked from the start.
+   Important, because the hero's inline value can still be there as the page changes. */
 .header[data-away] {
-  --dock: 1;
+  --dock: 1 !important;
 }
 
 .header::before {
@@ -105,8 +106,8 @@
 }
 
 /* Waits under the landing name and portrait, so the swap cannot be seen. */
-.header[data-flight] .word,
-.header[data-flight] .face {
+.header[data-flight]:not([data-away]) .word,
+.header[data-flight]:not([data-away]) .face {
   opacity: 0;
 }
 
