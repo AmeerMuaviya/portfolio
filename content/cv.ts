@@ -39,6 +39,8 @@ export type Project = {
   kind: string;
   stack?: readonly string[];
   points: readonly string[];
+  /** The project's own website. */
+  site?: string;
   /** Public source code. Leave out until the project is public. */
   repo?: string;
 };
@@ -119,16 +121,18 @@ export const role =
 export const delivery =
   "Also set up automated QA and production release pipelines across the company's products, and deploy and maintain 10+ production and QA servers.";
 
-// Not public yet. Add repo once it is.
-export const pagewright: Project = {
-  slug: "pagewright",
-  name: "Pagewright",
-  kind: "open-source document engine",
+// The repository and the npm packages are not public yet. Add repo once they are.
+export const pagestencil: Project = {
+  slug: "pagestencil",
+  name: "PageStencil",
+  kind: "open-source document designer and PDF engine",
+  site: "https://pagestencil.com",
   stack: ["TypeScript", "React", "Node.js", "Playwright", "Docker"],
   points: [
-    "Building an embeddable designer that turns HTML templates and JSON data into print-ready PDFs, with a drag-and-drop editor and identical output on every machine.",
-    "Designed a safe template language and a pagination engine shared by the editor and the renderer, so the preview always matches the final PDF.",
-    "Exposed the platform to AI agents through an MCP server, so LLMs can create, validate and render templates through the same operations as users.",
+    "Created an embeddable designer that turns HTML templates and JSON data into print-ready PDFs. It works in React, Vue, Angular, Svelte and plain JavaScript.",
+    "Designed a safe template language and a pagination engine shared by the editor and the server renderer, so page breaks in the preview match the final PDF.",
+    "Built a stress test that fills a template with difficult data and reports what overflows, overlaps or gets cut off before it is published.",
+    "Opened it to AI: an assistant inside the editor, and an MCP server that lets AI agents design, check and render templates.",
   ],
 };
 

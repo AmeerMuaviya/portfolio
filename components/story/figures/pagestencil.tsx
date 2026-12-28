@@ -71,7 +71,7 @@ export function Merge() {
   return (
     <Figure
       steps={3}
-      label="An HTML template with an empty name slot and a piece of JSON data go into Pagewright, and a PDF comes out with the name filled in."
+      label="An HTML template with an empty name slot and a piece of JSON data go into PageStencil, and a PDF comes out with the name filled in."
     >
       <Page x={20} y={20} w={170} h={150} lines={2} />
       <Label x={40} y={140} size={30} anchor="start">
@@ -198,7 +198,7 @@ export function Ship() {
   return (
     <Figure
       steps={3}
-      label="Pagewright installed from npm, its editor embedded in another app, and its Docker container producing the same PDF on every machine."
+      label="PageStencil installed from npm, its editor embedded in another app, and its Docker container producing the same PDF on every machine."
     >
       <G at={1} from={[-30, 0]}>
         <Box x={10} y={40} w={180} h={64} r={8} />

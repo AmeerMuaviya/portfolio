@@ -9,7 +9,7 @@ import { Drawing } from "@/components/work/Drawing";
 import type { SceneName } from "@/components/work/scenes";
 import { figures } from "@/components/story/figures";
 import { StoryMotion } from "@/components/story/StoryMotion";
-import { PagewrightLogo } from "@/components/work/pagewrightMark";
+import { PageStencilLogo } from "@/components/work/pagestencilMark";
 import { SignDemo } from "@/components/work/SignDemo";
 import { TechLogo } from "@/components/work/TechLogo";
 import work from "@/components/work/Work.module.css";
@@ -44,16 +44,23 @@ export function DetailView({
       <main id="main" className={d.page}>
         <section className={d.top} aria-labelledby="name">
           <div className={d.lead}>
-            <Button href="/#work" icon="briefcase" className={d.back}>
-              All work
-            </Button>
+            <div className={d.links}>
+              <Button href="/#work" icon="briefcase">
+                All work
+              </Button>
+              {project.site ? (
+                <Button href={project.site} icon="globe" target="_blank" rel="noopener noreferrer">
+                  {project.site.replace("https://", "")}
+                </Button>
+              ) : null}
+            </div>
             <h1 id="name" className={d.name}>
               <Shared name={`project-name-${project.slug}`}>
                 <span>
                   {project.name}
                   <Shared name={`project-icon-${project.slug}`}>
-                    {icon === "pagewright-logo" ? (
-                      <PagewrightLogo className={d.nameMark} />
+                    {icon === "pagestencil-logo" ? (
+                      <PageStencilLogo className={d.nameMark} />
                     ) : icon ? (
                       <Icon name={icon} className={d.nameIcon} />
                     ) : null}

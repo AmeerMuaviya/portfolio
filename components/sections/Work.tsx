@@ -1,7 +1,7 @@
 import { TechLogo } from "@/components/work/TechLogo";
 import { Button } from "@/components/Button";
 import { Icon, type IconName } from "@/components/icons/Icon";
-import { PagewrightLogo } from "@/components/work/pagewrightMark";
+import { PageStencilLogo } from "@/components/work/pagestencilMark";
 import { CardStack } from "@/components/work/CardStack";
 import { Shared } from "@/components/motion/PageSwap";
 import { Drawing } from "@/components/work/Drawing";
@@ -16,7 +16,8 @@ export const drawings: Record<SceneName, string> = {
     "Two hands pass the papers of a property transfer to each other: FICA documents, bond approval, transfer duty. Then the deal is registered and they shake hands.",
   "agency-website-platform": 
     "One server surrounded by dozens of small websites. Each update it sends out refreshes every one of them.",
-  pagewright: "Printed pages whose text wraps around a movable portrait and flows on to the next page.",
+  pagestencil:
+    "The PageStencil logo, a page with a P cut out of it, grows into an invoice. A pointer places the title, a client field, a table and a QR code, data fills them in, and the page becomes a document for each of five clients.",
   propverse:
     "One property goes through the platform: it is listed, published on three portals, sent out on WhatsApp, buyers come to see it, and the board turns from for sale to sold.",
   "enterprise-service-management": "Five linked rings, one for each application, with a job passing through them.",
@@ -24,11 +25,11 @@ export const drawings: Record<SceneName, string> = {
   "internal-erp": "Six strands, one for each department, braid into a single rope.",
 };
 
-export const icons: Record<string, IconName | "pagewright-logo"> = {
+export const icons: Record<string, IconName | "pagestencil-logo"> = {
   signverse: "pen",
   dealverse: "handshake",
   "agency-website-platform": "globe",
-  pagewright: "pagewright-logo",
+  pagestencil: "pagestencil-logo",
   propverse: "house",
   "enterprise-service-management": "gear",
   "shopify-catalog-automation": "bag",
@@ -61,8 +62,8 @@ export function Work() {
             <div className={styles.info} data-later="">
               <div>
                 <Shared name={`project-icon-${project.slug}`}>
-                  {icons[project.slug] === "pagewright-logo" ? (
-                    <PagewrightLogo className={`${styles.icon} ${styles.logoMark}`} />
+                  {icons[project.slug] === "pagestencil-logo" ? (
+                    <PageStencilLogo className={`${styles.icon} ${styles.logoMark}`} />
                   ) : (
                     <Icon name={icons[project.slug] as IconName} className={styles.icon} />
                   )}
@@ -72,10 +73,7 @@ export function Work() {
                     <span>{project.name}</span>
                   </Shared>
                 </h3>
-                <p className={styles.kind}>
-                  {project.kind}
-                  {project.slug === "pagewright" && !project.repo ? ", not public yet" : ""}
-                </p>
+                <p className={styles.kind}>{project.kind}</p>
               </div>
               <div className={styles.copy}>
                 {project.stack ? (
@@ -104,6 +102,11 @@ export function Work() {
                   >
                     The full story
                   </Button>
+                  {project.site ? (
+                    <Button icon="globe" href={project.site} target="_blank" rel="noopener noreferrer">
+                      {project.site.replace("https://", "")}
+                    </Button>
+                  ) : null}
                   {project.repo ? (
                     <Button icon="github" href={project.repo} target="_blank" rel="noopener noreferrer">
                       Source on GitHub

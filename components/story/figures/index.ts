@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import * as d from "./dealverse";
-import * as w from "./pagewright";
+import * as w from "./pagestencil";
 import * as p from "./platforms";
 import * as s from "./signverse";
 
@@ -43,11 +43,11 @@ export const figures: Record<string, ComponentType> = {
   "erp-one": p.One,
   "erp-departments": p.Departments,
 
-  "pagewright-json": w.Json,
-  "pagewright-merge": w.Merge,
-  "pagewright-editor": w.Editor,
-  "pagewright-pages": w.Pages,
-  "pagewright-preview": w.Preview,
-  "pagewright-ship": w.Ship,
-  "pagewright-mcp": w.Mcp,
+  "pagestencil-json": w.Json,
+  "pagestencil-merge": w.Merge,
+  "pagestencil-editor": w.Editor,
+  "pagestencil-pages": w.Pages,
+  "pagestencil-preview": w.Preview,
+  "pagestencil-ship": w.Ship,
+  "pagestencil-mcp": w.Mcp,
 };

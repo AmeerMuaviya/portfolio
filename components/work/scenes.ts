@@ -1,7 +1,6 @@
-import { pagewright as project } from "@/content/cv";
-import { drawMark } from "./pagewrightMark";
 import { handshake } from "./handshake";
 import { listing } from "./listing";
+import { stencil } from "./stencil";
 import { clamp, INK, ink, lerp, noise, type Scene, smooth, SOFT, TAU } from "./scene";
 import { websites } from "./websites";
 
@@ -14,125 +13,6 @@ function cutOut(ctx: Ctx, paint: () => void) {
   ctx.strokeStyle = INK;
   paint();
   ctx.globalCompositeOperation = "source-over";
-}
-
-/* Pagewright: real text, really wrapped and paginated around the portrait, every frame. */
-
-function pagewright(): Scene {
-  const words = project.points.join(" ").split(" ");
-  const face = new Image();
-  face.src = "/portrait-still.webp";
-  let widths: number[] = [];
-  let space = 4;
-  let measured = "";
-  let ox = -1;
-  let oy = 0;
-  const shown = [0, 0, 0, 0];
-
-  return {
-    draw(ctx, { w, h, t, dt, progress, px, py, force, still, display, text }) {
-      const phone = w < 560;
-      const pageW = Math.min(w * (phone ? 0.68 : 0.435), h * 0.86 * 0.74);
-      const pageH = pageW / 0.74;
-      const gap = pageW * 0.05;
-      const size = clamp(pageW / 16, 15, 30);
-      const leading = size * 1.32;
-      const margin = pageW * 0.09;
-      const font = `500 ${size}px ${text}`;
-      ctx.font = font;
-      if (measured !== font) {
-        measured = font;
-        widths = words.map((word) => ctx.measureText(word).width);
-        space = ctx.measureText(" ").width;
-      }
-
-      const startX = phone ? w * 0.06 : (w - pageW * 2 - gap) / 2;
-      const top = (h - pageH) / 2;
-
-      // The portrait follows the pointer, and wanders across the first pages without one.
-      const faceW = pageW * 0.58;
-      const faceH = faceW * 0.84;
-      const wander = still ? 0.9 : t * 0.45;
-      const homeX = startX + pageW * (phone ? 0.52 : 1.02) + Math.sin(wander) * pageW * (phone ? 0.2 : 0.6);
-      const homeY = h * 0.54 + Math.sin(wander * 1.7) * pageH * 0.17;
-      const tx = lerp(homeX, px, force);
-      const ty = lerp(homeY, py, force);
-      if (ox < 0 || still) {
-        ox = tx;
-        oy = ty;
-      }
-      const follow = 1 - Math.exp(-dt * 8);
-      ox += (tx - ox) * follow;
-      oy += (ty - oy) * follow;
-
-      let word = 0;
-      for (let page = 0; page < shown.length; page++) {
-        if (page > 0 && word >= words.length) {
-          shown[page] = 0;
-          continue;
-        }
-        const wanted = still || progress > 0.12 + page * 0.12;
-        shown[page] = still ? 1 : clamp(shown[page] + (wanted ? dt * 4 : 0));
-        const x = startX + page * (pageW + gap);
-        const y0 = top + (1 - smooth(shown[page])) * 60;
-        ctx.globalAlpha = shown[page];
-        ctx.save();
-        ctx.fillStyle = "#f1f1ee";
-        ctx.beginPath();
-        ctx.roundRect(x, y0, pageW, pageH, 3);
-        ctx.fill();
-        ctx.clip();
-        ctx.fillStyle = "#0b0b0b";
-        ctx.textAlign = "left";
-
-        let y = y0 + margin;
-        if (page === 0) {
-          ctx.font = `400 ${pageW * 0.2}px ${display}`;
-          ctx.fillText(project.name, x + margin, y + pageW * 0.14);
-          const mark = pageW * 0.15;
-          drawMark(ctx, x + pageW - margin - mark, y - pageW * 0.005, mark, "#0b0b0b");
-          y += pageW * 0.23;
-          ctx.font = font;
-        }
-        const bottom = y0 + pageH - margin * 1.3;
-        for (y += size; y < bottom && word < words.length; y += leading) {
-          // What is left of this line once the portrait has taken its place.
-          const left = x + margin;
-          const right = x + pageW - margin;
-          const ry = faceH * 0.53;
-          const dy = y - size * 0.35 - oy;
-          const spans: [number, number][] = [];
-          if (Math.abs(dy) < ry) {
-            const half = faceW * 0.4 * Math.sqrt(1 - (dy / ry) ** 2) + size * 0.5;
-            if (ox - half > left) spans.push([left, Math.min(right, ox - half)]);
-            if (ox + half < right) spans.push([Math.max(left, ox + half), right]);
-          } else {
-            spans.push([left, right]);
-          }
-          for (const [from, to] of spans) {
-            if (to - from < size * 3) continue;
-            let cursor = from;
-            while (word < words.length && cursor + widths[word] <= to) {
-              ctx.fillText(words[word], cursor, y);
-              cursor += widths[word] + space;
-              word++;
-            }
-          }
-        }
-        ctx.fillStyle = "#5c5c58";
-        ctx.font = `500 15px ${text}`;
-        ctx.textAlign = "center";
-        ctx.fillText(String(page + 1), x + pageW / 2, y0 + pageH - margin * 0.5);
-        ctx.restore();
-        ctx.font = font;
-      }
-      if (face.complete && face.naturalWidth) {
-        ctx.globalAlpha = shown[0];
-        ctx.drawImage(face, ox - faceW / 2, oy - faceH / 2, faceW, faceH);
-        ctx.globalAlpha = 1;
-      }
-    },
-  };
 }
 
 /* Enterprise suite: five linked rings, one per application, with a job passing through. */
@@ -332,7 +212,7 @@ function erp(): Scene {
 export const scenes = {
   dealverse: handshake,
   "agency-website-platform": websites,
-  pagewright,
+  pagestencil: stencil,
   propverse: listing,
   "enterprise-service-management": enterprise,
   "shopify-catalog-automation": shopify,

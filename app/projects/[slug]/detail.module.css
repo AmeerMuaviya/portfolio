@@ -31,8 +31,10 @@
   gap: 22px;
 }
 
-.back {
-  justify-self: start;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .name {

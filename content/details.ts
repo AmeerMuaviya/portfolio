@@ -432,76 +432,99 @@ export const details: Record<string, Detail> = {
     },
   },
 
-  pagewright: {
+  pagestencil: {
     seo: {
-      title: "Pagewright: an open-source HTML to PDF engine with a drag-and-drop designer",
+      title: "PageStencil: an open-source document designer and HTML to PDF engine",
       description:
-        "Pagewright turns HTML templates and JSON data into print-ready PDFs, with a drag-and-drop editor, automatic pagination, an npm package, an embeddable SDK, a Docker image and an MCP server for AI agents.",
+        "PageStencil turns HTML templates and JSON data into print-ready PDFs: an embeddable drag-and-drop editor for React, Vue, Angular and Svelte, a PDF server, automatic page breaks and an MCP server for AI agents.",
     },
-    pitch: "Design a document once, feed it data, and get a print-ready PDF that looks the same on every machine.",
+    pitch: "Design a document once, feed it data, and get a print-ready PDF for every customer.",
     facts: [
       ["Role", "Creator"],
-      ["Status", "Open source"],
-      ["Ships as", "npm package, Docker image, MCP server"],
+      ["Status", "Open source (MIT), early version"],
+      ["Works in", "React, Vue, Angular, Svelte, plain JavaScript"],
+      ["Ships as", "npm packages, Docker image, MCP server"],
     ],
     built: [
+      {
+        group: "The editor",
+        icon: "pencil",
+        items: [
+          "Text, images, shapes, tables, QR codes, icons and drawings",
+          "Templates and blocks for invoices, proposals, letters, resumes and reports",
+          "Document themes, undo and redo, and full keyboard access",
+        ],
+      },
+      {
+        group: "Writing mode",
+        icon: "pen",
+        items: [
+          "Long texts that continue on new pages by themselves",
+          "Headings, lists and tables inside the text",
+          "Page numbers, headers and footers on every page",
+        ],
+      },
       {
         group: "Templates and data",
         icon: "pages",
         items: [
           "Templates are plain HTML, data is plain JSON",
-          "A safe template language",
-          "Exports to print-ready PDF, and to HTML, PNG or JPEG",
+          "Fields inserted by name, without code",
+          "A safe template language with loops and conditions",
         ],
       },
       {
-        group: "The editor",
-        icon: "pencil",
+        group: "PDF on the server",
+        icon: "server",
         items: [
-          "Drag and drop text, images, shapes, QR codes and icons",
-          "Multi-page documents with custom page sizes",
-          "Undo and redo, keyboard shortcuts and full keyboard access",
+          "A library, a command and an HTTP service",
+          "PDF, PNG and HTML output, with selectable text in the PDF",
+          "A Docker image with its fonts built in",
         ],
       },
       {
-        group: "Pagination",
+        group: "Checked before it ships",
         icon: "document",
         items: [
-          "Boxes marked to flow continue onto new pages",
-          "Anything marked to repeat, like a table header, comes along",
-          "Page numbers filled in, like “Page 3 of 7”",
           "One pagination engine shared by the editor and the renderer",
+          "A stress test with seven kinds of difficult data",
+          "Finds text that overflows, overlaps or gets cut off",
         ],
       },
       {
-        group: "Shipping it",
-        icon: "download",
+        group: "AI",
+        icon: "bubbles",
         items: [
-          "An npm package",
-          "An editor SDK that other products embed",
-          "A Docker image, for identical output on every machine",
-          "An MCP server, so AI agents create, validate and render templates",
+          "An assistant in the editor that changes the document on request",
+          "An MCP server, so AI agents design, check and render templates",
         ],
       },
     ],
     story: [
       {
-        heading: "Every product ends up making PDFs",
+        heading: "Every product ends up making documents",
         body: [
           "Invoices, statements, brochures, certificates, reports. Sooner or later every product has to turn its data into a document someone can print, sign or send.",
-          "Pagewright started with a brochure generator whose design library stored every box at a fixed position. Every long title and tall photo was a manual fix.",
+          "PageStencil started with a brochure generator whose design library stored every box at a fixed position. Every long title and tall photo was a manual fix.",
         ],
       },
       {
         heading: "Why HTML, not a layout file",
         body: [
-          "Browsers already wrap text, keep images in shape and grow boxes with their content. So **a Pagewright template is just a web page**, written in HTML and filled from JSON through a safe template language.",
-          "People design it in a drag-and-drop editor with text, images, shapes, QR codes and icons, across as many pages as they need.",
+          "Browsers already wrap text, keep images in shape and grow boxes with their content. So **a PageStencil template is just a web page**, written in HTML and filled from JSON through a safe template language.",
+          "Nobody has to write that HTML. People design in a drag-and-drop editor, or switch to writing mode for a long text. A data field goes in by name, and turning selected text into a field takes no code.",
+        ],
+      },
+      {
+        heading: "An editor that fits into any product",
+        body: [
+          "A company that wants a document editor in its app shouldn't have to change its framework for it. **PageStencil is a React component, and an HTML tag everywhere else**, so it works in Vue, Angular, Svelte and on a plain page without installing React.",
+          "The host app decides what people see. Colours, buttons and whole parts of the editor can be changed or switched off, down to a small letter editor that behaves like a form field.",
         ],
       },
       {
         heading: "The hard part is the page break",
-        body: ["**Data doesn't know how long a page is.** Pagewright does the splitting:"],
+        body: ["**Data doesn't know how long a page is.** PageStencil does the splitting:"],
         steps: [
           "A box marked to flow continues onto a new copy of the page when it fills up",
           "Anything marked to repeat, like a table header, comes along to the new page",
@@ -512,33 +535,40 @@ export const details: Record<string, Detail> = {
         heading: "The preview is the PDF",
         body: [
           "The editor and the renderer share one pagination engine, so **what you see while designing is what comes out, page break for page break**.",
-          "The Docker image gives **identical output on every machine**, so a PDF made on a laptop matches one made on a server.",
+          "On a server the renderer runs as a library, a command or an HTTP service. The Docker image has its fonts built in, so it renders without internet access.",
+        ],
+      },
+      {
+        heading: "Broken before the customer sees it",
+        body: [
+          "A template that looks perfect with sample data can fall apart with a real customer's name. So PageStencil has a __stress test__: it fills the template with empty values, very long words, huge numbers, other scripts and lists with one item or many.",
+          "Every test is drawn in a real browser. **It reports which element overflows, overlaps or gets cut off, and on which page.**",
         ],
       },
       {
         heading: "For people and for AI",
         body: [
-          "Pagewright ships as an npm package, an editor SDK that other products embed, a Docker image and an __MCP server__, the standard way AI agents use outside tools.",
-          "AI agents use the MCP server to take the same steps people do: create a template, validate it, render it.",
+          "Inside the editor, an AI assistant changes the document when you describe what you want.",
+          "Outside it, PageStencil ships an __MCP server__, the standard way AI agents use outside tools. An agent designs a template, fills it with sample data, looks at a preview, checks it and renders the PDF.",
         ],
       },
     ],
     figure: {
-      key: "pagewright-pages",
+      key: "pagestencil-pages",
       heading: "One page in, as many pages as it takes",
       body: "You design one page. When a box is too full, the rows that don't fit move to a new copy of the page, the header comes along, and the page numbers are filled in. The data decides how many pages you get.",
     },
     demo: {
-      heading: "Pagewright, in one picture",
-      body: "Text flows around a picture and on to the next page.",
+      heading: "PageStencil, in one picture",
+      body: "The logo is a page with a P cut out of it. Design it once, add the data, and get a document for every customer.",
     },
     close: {
       heading: "Need documents made from data?",
       body: "If your product sends invoices, reports, brochures or certificates, I've built the whole engine for it, from the editor to the PDF.",
       offers: [
-        "HTML to PDF rendering that matches on every machine",
+        "HTML to PDF rendering on your server",
         "Drag-and-drop editors embedded in your product",
-        "Automatic pagination for long, data-driven documents",
+        "Automatic page breaks for long, data-driven documents",
         "MCP servers that let AI agents use your product",
       ],
     },

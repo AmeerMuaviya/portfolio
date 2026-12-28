@@ -18,7 +18,8 @@ export function GET() {
   const entries = projects.map((project) =>
     [
       `### [${project.name}](${contact.site}/#${project.slug})`,
-      `${project.kind}${project.slug === "pagewright" && !project.repo ? ", not public yet" : ""}`,
+      project.kind,
+      ...(project.site ? [`Website: [${project.site.replace("https://", "")}](${project.site})`] : []),
       ...(project.repo ? [`Source: [GitHub](${project.repo})`] : []),
       ...(project.stack ? [`Built with: ${project.stack.join(", ")}`] : []),
       ...project.points.map((point) => `- ${point}`),

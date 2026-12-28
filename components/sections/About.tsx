@@ -8,7 +8,7 @@ import {
   languages,
   moreWork,
   outsideWork,
-  pagewright,
+  pagestencil,
   platforms,
   profile,
   role,
@@ -21,7 +21,7 @@ const split = (items: string) => items.split(/, (?![^(]*\))/);
 // What the portrait is written in while each part is being read. Same order as below.
 const topics = [
   [profile.name, profile.title, ...profile.focus],
-  [job.company, job.role, ...[...platforms, pagewright, ...moreWork].map((project) => project.name)],
+  [job.company, job.role, ...[...platforms, pagestencil, ...moreWork].map((project) => project.name)],
   ...skills.map((skill) => split(skill.items)),
   [education.degree, ...split(education.school)],
   split(languages),
@@ -67,10 +67,10 @@ export function About() {
           <p className={styles.summary}>{profile.summary}</p>
           <p className={styles.now}>
             Currently building{" "}
-            <a href={`#${pagewright.slug}`} className={styles.nowLink} data-magnet="">
-              {pagewright.name}
+            <a href={`#${pagestencil.slug}`} className={styles.nowLink} data-magnet="">
+              {pagestencil.name}
             </a>
-            , my own {pagewright.kind}.
+            , my own {pagestencil.kind}.
           </p>
         </div>
 

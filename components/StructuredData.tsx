@@ -22,6 +22,7 @@ const data = {
         name: project.name,
         abstract: project.kind,
         description: project.points.join(" "),
+        sameAs: project.site,
         keywords: project.stack?.join(", "),
         contributor: { "@id": person },
       })),

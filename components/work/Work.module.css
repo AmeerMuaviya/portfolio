@@ -119,7 +119,7 @@
   float: right;
 }
 
-/* The Pagewright mark is drawn on its own grid, so it is sized here rather than by --icon. */
+/* The PageStencil mark is drawn on its own grid, so it is sized here rather than by --icon. */
 .logoMark {
   display: block;
   width: var(--icon);

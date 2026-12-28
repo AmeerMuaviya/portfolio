@@ -1,4 +1,4 @@
-import { moreWork, pagewright, platforms, type Project } from "./cv";
+import { moreWork, pagestencil, platforms, type Project } from "./cv";
 
 // The longer project texts, shown on each card.
 const stories: Record<string, readonly string[]> = {
@@ -17,10 +17,10 @@ const stories: Record<string, readonly string[]> = {
     "Listings arrive from the CRM through a secure sync, so the websites and the CRM work from the same properties.",
     "The platform also blocks bot traffic. Agencies that run their own website are covered too, through an API they can build on.",
   ],
-  pagewright: [
-    "An open-source document engine with a designer that can be embedded in other products. Drag and drop a layout, connect it to JSON data, and it becomes a print-ready PDF that looks identical on every machine.",
-    "Templates are plain HTML with a safe template language. The editor and the renderer share one pagination engine, so the preview always matches the final PDF.",
-    "An MCP server opens the same operations to AI agents, so LLMs can create, validate and render templates just as people do.",
+  pagestencil: [
+    "An open-source document designer that other products can embed. Drag and drop a layout, connect it to JSON data, and it becomes a print-ready PDF. It works in React, Vue, Angular, Svelte and plain JavaScript.",
+    "Templates are plain HTML with a safe template language. The editor and the server share one pagination engine, so page breaks in the preview match the final PDF. A stress test fills a template with difficult data and shows what breaks before a customer sees it.",
+    "AI works on the same documents: an assistant inside the editor, and an MCP server that lets AI agents design, check and render templates.",
   ],
   propverse: [
     "One cloud platform where South African estate agencies run their listings, leads, marketing and deals, from mandate to registration.",
@@ -43,7 +43,7 @@ const stories: Record<string, readonly string[]> = {
   ],
 };
 
-export const projects: readonly Project[] = [...platforms, ...moreWork, pagewright].map((project) => ({
+export const projects: readonly Project[] = [...platforms, ...moreWork, pagestencil].map((project) => ({
   ...project,
   points: stories[project.slug] ?? project.points,
 }));

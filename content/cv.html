@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- The source of public/ameer-muaviya-cv.pdf. Print it from Chrome to A4, with no headers or footers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ameer Muaviya - Full Stack Software Engineer</title>
+<style>
+@page { size: A4; margin: 17mm 19mm 14mm; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 10.4pt/1.25 Carlito, Calibri, sans-serif; font-variant-ligatures: none; color: #1f1f1f; }
+a { color: #1f3a5f; text-decoration: none; }
+h1 { font-size: 24pt; line-height: 1.1; }
+.title { color: #1f3a5f; font-size: 12pt; font-weight: 700; }
+.contact, .job span, .project span { color: #555; }
+h2 { margin: 11pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #b4bccb; color: #1f3a5f; font-size: 12.5pt; line-height: 1.2; break-after: avoid; }
+h3 { margin-top: 5pt; font-size: 10.5pt; break-after: avoid; }
+.job { font-size: 11.5pt; margin: 0; }
+.job span, .project span { font-weight: 400; }
+.about { color: #555; font-style: italic; }
+ul { padding-left: 13pt; }
+li { padding-left: 0; margin-top: 1pt; break-inside: avoid; }
+.projects { break-before: page; margin-top: 0; }
+.skills p { margin-top: 1.5pt; }
+</style>
+</head>
+<body>
+<h1>Ameer Muaviya</h1>
+<p class="title">Full Stack Software Engineer — Node.js · TypeScript · Angular/React · Multi-tenant SaaS</p>
+<p class="contact">Lahore, Pakistan · Open to remote · Available full-time · <a href="mailto:hello@ameermuaviya.me">hello@ameermuaviya.me</a> · +92 301 9071369<br>
+<a href="https://www.linkedin.com/in/ameermuaviya/">linkedin.com/in/ameermuaviya</a> · <a href="https://ameermuaviya.me">ameermuaviya.me</a></p>
+
+<h2>SUMMARY</h2>
+<p>Full stack engineer who designs, builds and runs multi-tenant SaaS end to end. In 2.5 years, built three commercial platforms from scratch: an e-signature SaaS, a legal-tech platform for conveyancing firms, and a platform that runs 50+ real estate agency websites. Creator of PageStencil, an open-source document designer and PDF engine. Experienced in complex integrations across international real estate portals, WhatsApp Business, Shopify, Microsoft, Google, payments and AI.</p>
+
+<h2>EXPERIENCE</h2>
+<h3 class="job">Full Stack Software Engineer — DevGiant, Lahore <span>· May 2024 – Present</span></h3>
+<p class="about">Software company building SaaS products for real estate agencies and conveyancing firms in South Africa, plus custom platforms for enterprise and e-commerce clients.</p>
+<ul>
+<li>Second in the engineering team after the lead engineer: the main developer on every product the company builds.</li>
+</ul>
+<h3>Products built from the ground up</h3>
+<ul>
+<li><b>Signverse</b> (Next.js, Node.js, MongoDB): as sole engineer, built and launched a paid e-signature SaaS with tamper-evident document signing, subscription billing through Payfast and a partner API connected to the Propverse CRM.</li>
+<li><b>Dealverse</b> (Angular, Node.js, MongoDB): as sole engineer, built and launched a conveyancing platform that runs property transfers for law firms from instruction to registration, with WhatsApp, Google Calendar and Outlook integrations, a partner API, and an AI reporting engine that turns a plain-language request into a scheduled customer report.</li>
+<li><b>Agency Website Platform:</b> built a platform that runs 50+ agency and branch websites and 10,000+ live listings from a single server, cutting hosting overhead. It syncs securely with the CRM, blocks bot traffic, and offers an API for agencies that run their own sites.</li>
+<li><b>Internal ERP:</b> building the company's operations platform covering sales, projects, invoicing, payroll, assets and HR.</li>
+</ul>
+<h3>Propverse — CRM for South African real estate agencies (core engineer)</h3>
+<ul>
+<li>Built automated WhatsApp marketing campaigns, now used by 70 agencies.</li>
+<li>Expanded listing syndication to three new international real estate portals, each with its own feed format and delivery method.</li>
+<li>Shipped new product modules and kept the production platform stable for agencies that use it daily.</li>
+</ul>
+<h3>Enterprise Service Management Suite — five-application platform for a corporate client</h3>
+<ul>
+<li>Built the Service Management application end to end, covering service request handling, asset and job management, engineer management, SLA tracking, and multi-region, multi-language operations.</li>
+<li>Delivered the SAP integration that synchronizes client records into the platform.</li>
+<li>Extended the Admin, Expense, Statements and Inventory applications with new features.</li>
+</ul>
+<h3>Shopify Catalog Automation — multi-store integration platform</h3>
+<ul>
+<li>Built a multi-store integration platform that automatically keeps products, prices and stock in sync with Shopify from the client's own inventory and pricing files, covering 350,000+ products across 5 live stores.</li>
+<li>Engineered the sync pipeline for reliability at high volume, with queued parallel processing, strict rate-limit control and thorough error handling, so every product, price and stock change reaches Shopify accurately and none is lost.</li>
+</ul>
+<h3>Delivery and infrastructure</h3>
+<ul>
+<li>Set up automated QA and production release pipelines across the company's products; deploy and maintain 10+ production and QA servers.</li>
+</ul>
+
+<h2 class="projects">PROJECTS</h2>
+<h3 class="project">PageStencil (<a href="https://pagestencil.com">pagestencil.com</a>) <span>— open-source document designer and PDF engine<br>TypeScript, React, Node.js, Playwright, Docker</span></h3>
+<ul>
+<li>Created an embeddable designer that turns HTML templates and JSON data into print-ready PDFs. It works in React, Vue, Angular, Svelte and plain JavaScript.</li>
+<li>Designed a safe template language and a pagination engine shared by the editor and the server renderer, so page breaks in the preview match the final PDF.</li>
+<li>Built a stress test that fills a template with difficult data and reports what overflows, overlaps or gets cut off before it is published.</li>
+<li>Opened it to AI: an assistant inside the editor, and an MCP server that lets AI agents design, check and render templates.</li>
+</ul>
+
+<h2>SKILLS</h2>
+<div class="skills">
+<p><b>Backend:</b> Node.js, Express, TypeScript, REST, GraphQL, OpenAPI/Swagger, microservices</p>
+<p><b>Frontend:</b> Angular, React, Next.js, Redux, Tailwind</p>
+<p><b>Data and architecture:</b> MongoDB, multi-tenant architecture, SSO, OAuth 2.0</p>
+<p><b>Cloud and infrastructure:</b> AWS (S3), Cloudflare, Vercel, Linux (DigitalOcean), Nginx, CI/CD with GitHub Actions</p>
+<p><b>Integrations:</b> WhatsApp Business API, Shopify Admin GraphQL, Google Calendar, Microsoft Graph/Outlook, Payfast, Gemini API, international real estate portals</p>
+<p><b>Security:</b> Web application security testing (independent bug bounty research)</p>
+</div>
+
+<h2>EDUCATION</h2>
+<p><b>BS Computer Science</b> — RISE College, Lahore (affiliated with GC University Faisalabad) · In progress, expected 2028</p>
+
+<h2>LANGUAGES</h2>
+<p>English (professional) · Urdu (native) · Punjabi (fluent) · Turkish (conversational)</p>
+</body>
+</html>

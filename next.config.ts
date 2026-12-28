@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/projects/pagewright",
+        destination: "/projects/pagestencil",
+        permanent: true,
+      },
+      {
         source: "/project1",
         destination: "/",
         permanent: true,
